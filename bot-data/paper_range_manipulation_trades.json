@@ -17,7 +17,7 @@
       "manipulation_low": 0.73728,
       "manipulation_high": 0.7415,
       "target_basis": "OPPOSITE_RANGE_EXTREME",
-      "current_price": 0.74021,
+      "current_price": 0.73894,
       "entry_time": "2026-12-22T18:20:54.659635",
       "entry_candle_time": "1797956100000.0",
       "exit_reason": null,
@@ -380,7 +380,7 @@
           "rejection_reasons": []
         }
       },
-      "unrealized_pnl": -0.15882094448644704
+      "unrealized_pnl": -0.33019859056053624
     }
   ],
   "trades": [
@@ -2100,27 +2100,29 @@
   "diagnostics": {
     "SOL": {
       "symbol": "SOL",
-      "range_high": 57.61533333333333,
-      "range_low": 57.053,
-      "range_pct": 0.9807996976788157,
-      "status": "NO_SETUP",
-      "last_candle": "1797958200000.0",
+      "range_high": 57.5746,
+      "range_low": 57.0764,
+      "range_pct": 0.8690722278915964,
+      "status": "WAIT",
+      "last_candle": "1797958500000.0",
       "rejection_reasons": [
-        "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+        "NO_SWEEP_RECLAIM"
       ],
       "adaptive_range": {
-        "candles": 46,
+        "candles": 59,
         "min": 12,
         "max": 60,
         "reference": 36,
-        "short_volatility_pct": 0.22277529282768005,
+        "short_volatility_pct": 0.17393421807872508,
         "baseline_volatility_pct": 0.28469625202824905,
-        "volatility_ratio": 0.7825016706070831
+        "volatility_ratio": 0.6109466381786663
       },
       "range_detection": {
         "method": "5-candle swing pivots + at least 2 distinct upper/lower rejection events",
-        "cluster_tolerance": 0.1359999999999971,
+        "cluster_tolerance": 0.13090000000000293,
         "upper_pivot_cluster": [
+          57.502,
+          57.525,
           57.556,
           57.642,
           57.648
@@ -2129,40 +2131,39 @@
           57.01,
           57.043,
           57.07,
-          57.089
+          57.089,
+          57.17
         ],
-        "upper_pivot_count": 3,
-        "lower_pivot_count": 4,
-        "upper_defended_touches": 5,
-        "lower_defended_touches": 5,
+        "upper_pivot_count": 5,
+        "lower_pivot_count": 5,
+        "upper_defended_touches": 7,
+        "lower_defended_touches": 4,
         "min_distinct_rejections_per_boundary": 2,
         "rejection_event_min_separation_candles": 4,
         "lookback_mode": "extended_adaptive_up_to_60"
       },
       "shadow_true_range": {
-        "valid": false,
+        "valid": true,
         "high": 57.768,
-        "low": 57.053,
-        "width_pct": 1.2454167791606126,
-        "upper_rejections": 3,
-        "lower_rejections": 5,
+        "low": 57.0764,
+        "width_pct": 1.2044122308096887,
+        "upper_rejections": 4,
+        "lower_rejections": 4,
         "inside_close_ratio": 1.0,
-        "normalized_drift": 0.4690218199931419,
-        "alternating_swings": 4,
+        "normalized_drift": 0.1280205075923196,
+        "alternating_swings": 5,
         "lower_zone_visits": 3,
-        "upper_zone_visits": 2,
-        "lookback_candles": 46,
-        "rejection_reasons": [
-          "BOUNDARIES_NOT_HORIZONTAL"
-        ],
+        "upper_zone_visits": 3,
+        "lookback_candles": 59,
+        "rejection_reasons": [],
         "method": "shadow_true_range_v1"
       },
       "range_candidate": {
         "status": "OBSERVE_ONLY",
         "high": 57.768,
-        "low": 57.053,
-        "poc": 57.4551875,
-        "width_pct": 1.2454167791606126,
+        "low": 57.0764,
+        "poc": 57.35015833333333,
+        "width_pct": 1.2044122308096887,
         "quality": {
           "valid": true,
           "rejection_reasons": [],
@@ -2177,17 +2178,17 @@
         },
         "note": "Zone candidate à surveiller; aucune validation d'entrée."
       },
-      "long_trigger_stage": "WAITING_FOR_SWEEP_RECLAIM",
+      "long_trigger_stage": "NO_MANIPULATION",
       "long_trigger_score_pct": 15,
       "long_trigger_score_label": "Indice de progression non calibré",
       "range_quality": {
-        "normalized_close_drift": 0.5963555446860056,
-        "mean_candle_overlap": 0.4403553547037472,
-        "upper_boundary_touches": 5,
-        "lower_boundary_touches": 5,
-        "base_candles": 46,
-        "quality_pass": false,
-        "pivot_cluster_tolerance": 0.1359999999999971
+        "normalized_close_drift": 0.1777177500017039,
+        "mean_candle_overlap": 0.4370580234147344,
+        "upper_boundary_touches": 7,
+        "lower_boundary_touches": 4,
+        "base_candles": 59,
+        "quality_pass": true,
+        "pivot_cluster_tolerance": 0.13090000000000293
       },
       "range_filter_audit": {
         "thresholds": {
@@ -2198,28 +2199,2035 @@
           "max_range_width_pct": 5.0
         },
         "measurements": {
-          "normalized_close_drift": 0.5963555446860056,
-          "mean_candle_overlap": 0.4403553547037472,
-          "upper_boundary_rejections": 5,
-          "lower_boundary_rejections": 5,
-          "range_width_pct": 0.9807996976788157
+          "normalized_close_drift": 0.1777177500017039,
+          "mean_candle_overlap": 0.4370580234147344,
+          "upper_boundary_rejections": 7,
+          "lower_boundary_rejections": 4,
+          "range_width_pct": 0.8690722278915964
         },
-        "failed_checks": [
-          "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
-        ],
+        "failed_checks": [],
         "note": "Audit only: thresholds unchanged; use replay/outcomes before changing entry filters."
       },
-      "range_quality_reasons": [
-        "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
-      ],
-      "retained_range_watch": {
-        "id": "SOL:1797941400000:1797951000000",
+      "range_quality_reasons": [],
+      "structural_range": {
+        "used": true,
+        "samples": 11,
         "high": 57.61533333333333,
         "low": 57.047333333333334,
-        "poc": 57.29756944444444,
-        "expires_in_bars": 2
+        "width_pct": 0.9907322348453979
       },
-      "long_trigger_score_note": "Range validé surveillé; aucun sweep/reclaim confirmé pour le moment."
+      "historical_poc_reference": {
+        "price": 57.29756944444444,
+        "source_range_id": "SOL:1797878700000:1797890700000",
+        "age_hours": 17.833333333333332
+      },
+      "range_window_candles": [
+        {
+          "time": "1797939300000.0",
+          "open": 57.696,
+          "high": 57.732,
+          "low": 57.635,
+          "close": 57.695,
+          "volume": 6174.68
+        },
+        {
+          "time": "1797939600000.0",
+          "open": 57.695,
+          "high": 57.695,
+          "low": 57.602,
+          "close": 57.602,
+          "volume": 1644.71
+        },
+        {
+          "time": "1797939900000.0",
+          "open": 57.593,
+          "high": 57.66,
+          "low": 57.588,
+          "close": 57.588,
+          "volume": 2001.73
+        },
+        {
+          "time": "1797940200000.0",
+          "open": 57.589,
+          "high": 57.612,
+          "low": 57.57,
+          "close": 57.59,
+          "volume": 1999.79
+        },
+        {
+          "time": "1797940500000.0",
+          "open": 57.577,
+          "high": 57.577,
+          "low": 57.311,
+          "close": 57.351,
+          "volume": 7255.6
+        },
+        {
+          "time": "1797940800000.0",
+          "open": 57.351,
+          "high": 57.416,
+          "low": 57.307,
+          "close": 57.307,
+          "volume": 8058.64
+        },
+        {
+          "time": "1797941100000.0",
+          "open": 57.308,
+          "high": 57.351,
+          "low": 57.28,
+          "close": 57.312,
+          "volume": 2114.34
+        },
+        {
+          "time": "1797941400000.0",
+          "open": 57.342,
+          "high": 57.475,
+          "low": 57.341,
+          "close": 57.42,
+          "volume": 2676.36
+        },
+        {
+          "time": "1797941700000.0",
+          "open": 57.402,
+          "high": 57.502,
+          "low": 57.362,
+          "close": 57.452,
+          "volume": 362.38
+        },
+        {
+          "time": "1797942000000.0",
+          "open": 57.461,
+          "high": 57.482,
+          "low": 57.317,
+          "close": 57.421,
+          "volume": 2557.51
+        },
+        {
+          "time": "1797942300000.0",
+          "open": 57.412,
+          "high": 57.463,
+          "low": 57.372,
+          "close": 57.372,
+          "volume": 3150.53
+        },
+        {
+          "time": "1797942600000.0",
+          "open": 57.366,
+          "high": 57.525,
+          "low": 57.337,
+          "close": 57.474,
+          "volume": 4833.14
+        },
+        {
+          "time": "1797942900000.0",
+          "open": 57.464,
+          "high": 57.504,
+          "low": 57.386,
+          "close": 57.386,
+          "volume": 4476.17
+        },
+        {
+          "time": "1797943200000.0",
+          "open": 57.402,
+          "high": 57.402,
+          "low": 57.314,
+          "close": 57.355,
+          "volume": 2813.54
+        },
+        {
+          "time": "1797943500000.0",
+          "open": 57.362,
+          "high": 57.372,
+          "low": 57.217,
+          "close": 57.241,
+          "volume": 1990.15
+        },
+        {
+          "time": "1797943800000.0",
+          "open": 57.279,
+          "high": 57.317,
+          "low": 57.135,
+          "close": 57.164,
+          "volume": 1739.49
+        },
+        {
+          "time": "1797944100000.0",
+          "open": 57.171,
+          "high": 57.303,
+          "low": 57.128,
+          "close": 57.302,
+          "volume": 8105.67
+        },
+        {
+          "time": "1797944400000.0",
+          "open": 57.307,
+          "high": 57.31,
+          "low": 57.043,
+          "close": 57.073,
+          "volume": 11237.74
+        },
+        {
+          "time": "1797944700000.0",
+          "open": 57.086,
+          "high": 57.153,
+          "low": 57.084,
+          "close": 57.153,
+          "volume": 3708.35
+        },
+        {
+          "time": "1797945000000.0",
+          "open": 57.148,
+          "high": 57.18,
+          "low": 57.073,
+          "close": 57.073,
+          "volume": 1236.5
+        },
+        {
+          "time": "1797945300000.0",
+          "open": 57.069,
+          "high": 57.135,
+          "low": 57.01,
+          "close": 57.128,
+          "volume": 8521.54
+        },
+        {
+          "time": "1797945600000.0",
+          "open": 57.106,
+          "high": 57.158,
+          "low": 57.057,
+          "close": 57.127,
+          "volume": 5738.85
+        },
+        {
+          "time": "1797945900000.0",
+          "open": 57.116,
+          "high": 57.22,
+          "low": 57.036,
+          "close": 57.201,
+          "volume": 2038.29
+        },
+        {
+          "time": "1797946200000.0",
+          "open": 57.191,
+          "high": 57.221,
+          "low": 57.096,
+          "close": 57.171,
+          "volume": 7916.62
+        },
+        {
+          "time": "1797946500000.0",
+          "open": 57.19,
+          "high": 57.324,
+          "low": 57.158,
+          "close": 57.187,
+          "volume": 9706.54
+        },
+        {
+          "time": "1797946800000.0",
+          "open": 57.196,
+          "high": 57.22,
+          "low": 57.163,
+          "close": 57.201,
+          "volume": 941.75
+        },
+        {
+          "time": "1797947100000.0",
+          "open": 57.162,
+          "high": 57.219,
+          "low": 57.147,
+          "close": 57.19,
+          "volume": 2126.82
+        },
+        {
+          "time": "1797947400000.0",
+          "open": 57.184,
+          "high": 57.204,
+          "low": 57.138,
+          "close": 57.141,
+          "volume": 1424.53
+        },
+        {
+          "time": "1797947700000.0",
+          "open": 57.141,
+          "high": 57.157,
+          "low": 57.089,
+          "close": 57.157,
+          "volume": 1765.19
+        },
+        {
+          "time": "1797948000000.0",
+          "open": 57.157,
+          "high": 57.475,
+          "low": 57.157,
+          "close": 57.415,
+          "volume": 8639.64
+        },
+        {
+          "time": "1797948300000.0",
+          "open": 57.394,
+          "high": 57.555,
+          "low": 57.386,
+          "close": 57.392,
+          "volume": 6915.13
+        },
+        {
+          "time": "1797948600000.0",
+          "open": 57.408,
+          "high": 57.425,
+          "low": 57.345,
+          "close": 57.425,
+          "volume": 2671.26
+        },
+        {
+          "time": "1797948900000.0",
+          "open": 57.444,
+          "high": 57.556,
+          "low": 57.396,
+          "close": 57.441,
+          "volume": 4333.8
+        },
+        {
+          "time": "1797949200000.0",
+          "open": 57.451,
+          "high": 57.462,
+          "low": 57.361,
+          "close": 57.366,
+          "volume": 624.67
+        },
+        {
+          "time": "1797949500000.0",
+          "open": 57.409,
+          "high": 57.418,
+          "low": 57.262,
+          "close": 57.266,
+          "volume": 1371.66
+        },
+        {
+          "time": "1797949800000.0",
+          "open": 57.294,
+          "high": 57.642,
+          "low": 57.259,
+          "close": 57.484,
+          "volume": 17103.68
+        },
+        {
+          "time": "1797950100000.0",
+          "open": 57.492,
+          "high": 57.629,
+          "low": 57.442,
+          "close": 57.504,
+          "volume": 2658.81
+        },
+        {
+          "time": "1797950400000.0",
+          "open": 57.496,
+          "high": 57.557,
+          "low": 57.447,
+          "close": 57.533,
+          "volume": 822.29
+        },
+        {
+          "time": "1797950700000.0",
+          "open": 57.537,
+          "high": 57.576,
+          "low": 57.411,
+          "close": 57.569,
+          "volume": 3268.3
+        },
+        {
+          "time": "1797951000000.0",
+          "open": 57.554,
+          "high": 57.646,
+          "low": 57.392,
+          "close": 57.398,
+          "volume": 1015.56
+        },
+        {
+          "time": "1797951300000.0",
+          "open": 57.398,
+          "high": 57.648,
+          "low": 57.398,
+          "close": 57.639,
+          "volume": 3205.59
+        },
+        {
+          "time": "1797951600000.0",
+          "open": 57.639,
+          "high": 57.639,
+          "low": 57.448,
+          "close": 57.448,
+          "volume": 7717.07
+        },
+        {
+          "time": "1797951900000.0",
+          "open": 57.448,
+          "high": 57.603,
+          "low": 57.446,
+          "close": 57.498,
+          "volume": 3217.45
+        },
+        {
+          "time": "1797952200000.0",
+          "open": 57.498,
+          "high": 57.575,
+          "low": 57.457,
+          "close": 57.499,
+          "volume": 5537.11
+        },
+        {
+          "time": "1797952500000.0",
+          "open": 57.505,
+          "high": 57.567,
+          "low": 57.193,
+          "close": 57.193,
+          "volume": 24054.96
+        },
+        {
+          "time": "1797952800000.0",
+          "open": 57.193,
+          "high": 57.318,
+          "low": 57.07,
+          "close": 57.287,
+          "volume": 12888.08
+        },
+        {
+          "time": "1797953100000.0",
+          "open": 57.277,
+          "high": 57.388,
+          "low": 57.262,
+          "close": 57.375,
+          "volume": 5354.14
+        },
+        {
+          "time": "1797953400000.0",
+          "open": 57.368,
+          "high": 57.504,
+          "low": 57.283,
+          "close": 57.283,
+          "volume": 11269.06
+        },
+        {
+          "time": "1797953700000.0",
+          "open": 57.299,
+          "high": 57.584,
+          "low": 57.281,
+          "close": 57.534,
+          "volume": 5922.16
+        },
+        {
+          "time": "1797954000000.0",
+          "open": 57.536,
+          "high": 57.61,
+          "low": 57.516,
+          "close": 57.606,
+          "volume": 990.6
+        },
+        {
+          "time": "1797954300000.0",
+          "open": 57.61,
+          "high": 57.74,
+          "low": 57.586,
+          "close": 57.725,
+          "volume": 1611.04
+        },
+        {
+          "time": "1797954600000.0",
+          "open": 57.724,
+          "high": 57.745,
+          "low": 57.635,
+          "close": 57.652,
+          "volume": 1409.06
+        },
+        {
+          "time": "1797954900000.0",
+          "open": 57.629,
+          "high": 57.688,
+          "low": 57.525,
+          "close": 57.642,
+          "volume": 5336.66
+        },
+        {
+          "time": "1797955200000.0",
+          "open": 57.625,
+          "high": 57.768,
+          "low": 57.596,
+          "close": 57.663,
+          "volume": 3077.56
+        },
+        {
+          "time": "1797955500000.0",
+          "open": 57.653,
+          "high": 57.664,
+          "low": 57.378,
+          "close": 57.403,
+          "volume": 2655.25
+        },
+        {
+          "time": "1797955800000.0",
+          "open": 57.414,
+          "high": 57.414,
+          "low": 57.192,
+          "close": 57.196,
+          "volume": 13073.1
+        },
+        {
+          "time": "1797956100000.0",
+          "open": 57.19,
+          "high": 57.348,
+          "low": 57.17,
+          "close": 57.267,
+          "volume": 5409.6
+        },
+        {
+          "time": "1797956400000.0",
+          "open": 57.261,
+          "high": 57.345,
+          "low": 57.245,
+          "close": 57.267,
+          "volume": 1316.3
+        },
+        {
+          "time": "1797956700000.0",
+          "open": 57.265,
+          "high": 57.418,
+          "low": 57.265,
+          "close": 57.372,
+          "volume": 959.6
+        }
+      ],
+      "volume_level": 57.29756944444444,
+      "poc_frozen": false,
+      "setup_stage": "NO_MANIPULATION",
+      "sweep_time": null,
+      "reentry_time": null,
+      "above_poc_time": null,
+      "retest_time": null,
+      "confirmation_time": null,
+      "low_sweep_reclaim": false,
+      "sweep_low": null,
+      "poc_crossed": false,
+      "poc_retested": false,
+      "confirmation": false,
+      "retest_tolerance": 0.08613,
+      "confirmation_close": 57.424,
+      "decision_trace": [
+        {
+          "time": "1797944100000.0",
+          "event": "RANGE_REJECTED",
+          "stage": "RANGE_FILTER",
+          "status": "NO_SETUP",
+          "candle": {
+            "open": 57.171,
+            "high": 57.303,
+            "low": 57.128,
+            "close": 57.302
+          },
+          "range": {
+            "high": 57.932,
+            "low": 57.28,
+            "width_pct": 1.1318265458459205,
+            "quality": {
+              "normalized_close_drift": 0.5048371873525237,
+              "mean_candle_overlap": 0.3503809314982582,
+              "upper_boundary_touches": 2,
+              "lower_boundary_touches": 2,
+              "base_candles": 26,
+              "quality_pass": false,
+              "pivot_cluster_tolerance": 0.09264999999999546
+            }
+          },
+          "rejection_reasons": [
+            "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+          ]
+        },
+        {
+          "time": "1797944400000.0",
+          "event": "RANGE_REJECTED",
+          "stage": "RANGE_FILTER",
+          "status": "NO_SETUP",
+          "candle": {
+            "open": 57.307,
+            "high": 57.31,
+            "low": 57.043,
+            "close": 57.073
+          },
+          "range": {
+            "high": 57.9,
+            "low": 57.298500000000004,
+            "width_pct": 1.0442844307868495,
+            "quality": {
+              "normalized_close_drift": 0.8816726300191654,
+              "mean_candle_overlap": 0.38596022305905575,
+              "upper_boundary_touches": 2,
+              "lower_boundary_touches": 2,
+              "base_candles": 23,
+              "quality_pass": false,
+              "pivot_cluster_tolerance": 0.0901000000000014
+            }
+          },
+          "rejection_reasons": [
+            "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+          ]
+        },
+        {
+          "time": "1797944700000.0",
+          "event": "RANGE_REJECTED",
+          "stage": "RANGE_FILTER",
+          "status": "NO_SETUP",
+          "candle": {
+            "open": 57.086,
+            "high": 57.153,
+            "low": 57.084,
+            "close": 57.153
+          },
+          "range": {
+            "high": 57.9,
+            "low": 57.298500000000004,
+            "width_pct": 1.0442844307868495,
+            "quality": {
+              "normalized_close_drift": 0.9083450793306683,
+              "mean_candle_overlap": 0.40774979583560284,
+              "upper_boundary_touches": 2,
+              "lower_boundary_touches": 2,
+              "base_candles": 23,
+              "quality_pass": false,
+              "pivot_cluster_tolerance": 0.0901000000000014
+            }
+          },
+          "rejection_reasons": [
+            "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+          ]
+        },
+        {
+          "time": "1797945000000.0",
+          "event": "RANGE_REJECTED",
+          "stage": "RANGE_FILTER",
+          "status": "NO_SETUP",
+          "candle": {
+            "open": 57.148,
+            "high": 57.18,
+            "low": 57.073,
+            "close": 57.073
+          },
+          "range": {
+            "high": 57.5135,
+            "low": 57.298500000000004,
+            "width_pct": 0.3745253109431005,
+            "quality": {
+              "normalized_close_drift": 2.60671017556766,
+              "mean_candle_overlap": 0.3739470406133717,
+              "upper_boundary_touches": 2,
+              "lower_boundary_touches": 2,
+              "base_candles": 22,
+              "quality_pass": false,
+              "pivot_cluster_tolerance": 0.0824500000000011
+            }
+          },
+          "rejection_reasons": [
+            "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+          ]
+        },
+        {
+          "time": "1797945300000.0",
+          "event": "RANGE_REJECTED",
+          "stage": "RANGE_FILTER",
+          "status": "NO_SETUP",
+          "candle": {
+            "open": 57.069,
+            "high": 57.135,
+            "low": 57.01,
+            "close": 57.128
+          },
+          "range": {
+            "high": 57.932,
+            "low": 57.298500000000004,
+            "width_pct": 1.099535279288032,
+            "quality": {
+              "normalized_close_drift": 0.5236843445273334,
+              "mean_candle_overlap": 0.35503544253611863,
+              "upper_boundary_touches": 2,
+              "lower_boundary_touches": 3,
+              "base_candles": 31,
+              "quality_pass": false,
+              "pivot_cluster_tolerance": 0.09264999999999546
+            }
+          },
+          "rejection_reasons": [
+            "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+          ]
+        },
+        {
+          "time": "1797945600000.0",
+          "event": "RANGE_REJECTED",
+          "stage": "RANGE_FILTER",
+          "status": "NO_SETUP",
+          "candle": {
+            "open": 57.106,
+            "high": 57.158,
+            "low": 57.057,
+            "close": 57.127
+          },
+          "range": {
+            "high": 57.477666666666664,
+            "low": 57.298500000000004,
+            "width_pct": 0.3122018653698315,
+            "quality": {
+              "normalized_close_drift": 0.8860842237586792,
+              "mean_candle_overlap": 0.37252214915021514,
+              "upper_boundary_touches": 3,
+              "lower_boundary_touches": 3,
+              "base_candles": 36,
+              "quality_pass": false,
+              "pivot_cluster_tolerance": 0.09604999999999961
+            }
+          },
+          "rejection_reasons": [
+            "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+          ]
+        },
+        {
+          "time": "1797945900000.0",
+          "event": "RANGE_REJECTED",
+          "stage": "RANGE_FILTER",
+          "status": "NO_SETUP",
+          "candle": {
+            "open": 57.116,
+            "high": 57.22,
+            "low": 57.036,
+            "close": 57.201
+          },
+          "range": {
+            "high": 57.477666666666664,
+            "low": 57.298500000000004,
+            "width_pct": 0.3122018653698315,
+            "quality": {
+              "normalized_close_drift": 1.294003771213124,
+              "mean_candle_overlap": 0.3905929672210319,
+              "upper_boundary_touches": 3,
+              "lower_boundary_touches": 3,
+              "base_candles": 36,
+              "quality_pass": false,
+              "pivot_cluster_tolerance": 0.09604999999999961
+            }
+          },
+          "rejection_reasons": [
+            "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+          ]
+        },
+        {
+          "time": "1797946200000.0",
+          "event": "RANGE_REJECTED",
+          "stage": "RANGE_FILTER",
+          "status": "NO_SETUP",
+          "candle": {
+            "open": 57.191,
+            "high": 57.221,
+            "low": 57.096,
+            "close": 57.171
+          },
+          "range": {
+            "high": 57.932,
+            "low": 57.298500000000004,
+            "width_pct": 1.099535279288032,
+            "quality": {
+              "normalized_close_drift": 0.9715953935567222,
+              "mean_candle_overlap": 0.3926583242370178,
+              "upper_boundary_touches": 2,
+              "lower_boundary_touches": 3,
+              "base_candles": 32,
+              "quality_pass": false,
+              "pivot_cluster_tolerance": 0.10029999999999574
+            }
+          },
+          "rejection_reasons": [
+            "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+          ]
+        },
+        {
+          "time": "1797946500000.0",
+          "event": "RANGE_REJECTED",
+          "stage": "RANGE_FILTER",
+          "status": "NO_SETUP",
+          "candle": {
+            "open": 57.19,
+            "high": 57.324,
+            "low": 57.158,
+            "close": 57.187
+          },
+          "range": {
+            "high": 57.932,
+            "low": 57.298500000000004,
+            "width_pct": 1.099535279288032,
+            "quality": {
+              "normalized_close_drift": 1.0213692709630342,
+              "mean_candle_overlap": 0.38846359430123956,
+              "upper_boundary_touches": 2,
+              "lower_boundary_touches": 3,
+              "base_candles": 33,
+              "quality_pass": false,
+              "pivot_cluster_tolerance": 0.0985999999999997
+            }
+          },
+          "rejection_reasons": [
+            "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+          ]
+        },
+        {
+          "time": "1797946800000.0",
+          "event": "RANGE_REJECTED",
+          "stage": "RANGE_FILTER",
+          "status": "NO_SETUP",
+          "candle": {
+            "open": 57.196,
+            "high": 57.22,
+            "low": 57.163,
+            "close": 57.201
+          },
+          "range": {
+            "high": 57.9,
+            "low": 57.298500000000004,
+            "width_pct": 1.0442844307868495,
+            "quality": {
+              "normalized_close_drift": 1.2197136392530372,
+              "mean_candle_overlap": 0.4041343313846456,
+              "upper_boundary_touches": 3,
+              "lower_boundary_touches": 2,
+              "base_candles": 33,
+              "quality_pass": false,
+              "pivot_cluster_tolerance": 0.09604999999999961
+            }
+          },
+          "rejection_reasons": [
+            "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+          ]
+        },
+        {
+          "time": "1797947100000.0",
+          "event": "RANGE_REJECTED",
+          "stage": "RANGE_FILTER",
+          "status": "NO_SETUP",
+          "candle": {
+            "open": 57.162,
+            "high": 57.219,
+            "low": 57.147,
+            "close": 57.19
+          },
+          "range": {
+            "high": 57.9,
+            "low": 57.298500000000004,
+            "width_pct": 1.0442844307868495,
+            "quality": {
+              "normalized_close_drift": 1.3042616275710137,
+              "mean_candle_overlap": 0.4155313902081745,
+              "upper_boundary_touches": 3,
+              "lower_boundary_touches": 2,
+              "base_candles": 33,
+              "quality_pass": false,
+              "pivot_cluster_tolerance": 0.09604999999999961
+            }
+          },
+          "rejection_reasons": [
+            "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+          ]
+        },
+        {
+          "time": "1797947400000.0",
+          "event": "RANGE_REJECTED",
+          "stage": "RANGE_FILTER",
+          "status": "NO_SETUP",
+          "candle": {
+            "open": 57.184,
+            "high": 57.204,
+            "low": 57.138,
+            "close": 57.141
+          },
+          "range": {
+            "high": 57.47675,
+            "low": 57.284,
+            "width_pct": 0.33591624314062735,
+            "quality": {
+              "normalized_close_drift": 1.4027188594053015,
+              "mean_candle_overlap": 0.42522405169629907,
+              "upper_boundary_touches": 4,
+              "lower_boundary_touches": 6,
+              "base_candles": 56,
+              "quality_pass": false,
+              "pivot_cluster_tolerance": 0.0985999999999997
+            }
+          },
+          "rejection_reasons": [
+            "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+          ]
+        },
+        {
+          "time": "1797947700000.0",
+          "event": "RANGE_REJECTED",
+          "stage": "RANGE_FILTER",
+          "status": "NO_SETUP",
+          "candle": {
+            "open": 57.141,
+            "high": 57.157,
+            "low": 57.089,
+            "close": 57.157
+          },
+          "range": {
+            "high": 57.47675,
+            "low": 57.284,
+            "width_pct": 0.33591624314062735,
+            "quality": {
+              "normalized_close_drift": 1.501545356750231,
+              "mean_candle_overlap": 0.42743278369240556,
+              "upper_boundary_touches": 4,
+              "lower_boundary_touches": 6,
+              "base_candles": 57,
+              "quality_pass": false,
+              "pivot_cluster_tolerance": 0.0985999999999997
+            }
+          },
+          "rejection_reasons": [
+            "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+          ]
+        },
+        {
+          "time": "1797948000000.0",
+          "event": "RANGE_REJECTED",
+          "stage": "RANGE_FILTER",
+          "status": "NO_SETUP",
+          "candle": {
+            "open": 57.157,
+            "high": 57.475,
+            "low": 57.157,
+            "close": 57.415
+          },
+          "range": {
+            "high": 57.47675,
+            "low": 57.284,
+            "width_pct": 0.33591624314062735,
+            "quality": {
+              "normalized_close_drift": 1.4085433012268291,
+              "mean_candle_overlap": 0.4330154539556291,
+              "upper_boundary_touches": 5,
+              "lower_boundary_touches": 6,
+              "base_candles": 60,
+              "quality_pass": false,
+              "pivot_cluster_tolerance": 0.10625
+            }
+          },
+          "rejection_reasons": [
+            "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+          ]
+        },
+        {
+          "time": "1797948300000.0",
+          "event": "RANGE_REJECTED",
+          "stage": "RANGE_FILTER",
+          "status": "NO_SETUP",
+          "candle": {
+            "open": 57.394,
+            "high": 57.555,
+            "low": 57.386,
+            "close": 57.392
+          },
+          "range": {
+            "high": 57.47675,
+            "low": 57.284,
+            "width_pct": 0.33591624314062735,
+            "quality": {
+              "normalized_close_drift": 1.584104101550018,
+              "mean_candle_overlap": 0.4280245985957292,
+              "upper_boundary_touches": 5,
+              "lower_boundary_touches": 6,
+              "base_candles": 60,
+              "quality_pass": false,
+              "pivot_cluster_tolerance": 0.10625
+            }
+          },
+          "rejection_reasons": [
+            "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+          ]
+        },
+        {
+          "time": "1797948600000.0",
+          "event": "RANGE_REJECTED",
+          "stage": "RANGE_FILTER",
+          "status": "NO_SETUP",
+          "candle": {
+            "open": 57.408,
+            "high": 57.425,
+            "low": 57.345,
+            "close": 57.425
+          },
+          "range": {
+            "high": 57.47675,
+            "low": 57.284,
+            "width_pct": 0.33591624314062735,
+            "quality": {
+              "normalized_close_drift": 1.9488200515437542,
+              "mean_candle_overlap": 0.41264611264782436,
+              "upper_boundary_touches": 4,
+              "lower_boundary_touches": 5,
+              "base_candles": 55,
+              "quality_pass": false,
+              "pivot_cluster_tolerance": 0.10029999999999574
+            }
+          },
+          "rejection_reasons": [
+            "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+          ]
+        },
+        {
+          "time": "1797948900000.0",
+          "event": "RANGE_REJECTED",
+          "stage": "RANGE_FILTER",
+          "status": "NO_SETUP",
+          "candle": {
+            "open": 57.444,
+            "high": 57.556,
+            "low": 57.396,
+            "close": 57.441
+          },
+          "range": {
+            "high": 57.5135,
+            "low": 57.0265,
+            "width_pct": 0.8503579535533471,
+            "quality": {
+              "normalized_close_drift": 1.0663911957192402,
+              "mean_candle_overlap": 0.4467316016503093,
+              "upper_boundary_touches": 2,
+              "lower_boundary_touches": 2,
+              "base_candles": 28,
+              "quality_pass": false,
+              "pivot_cluster_tolerance": 0.10029999999999574
+            }
+          },
+          "rejection_reasons": [
+            "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+          ]
+        },
+        {
+          "time": "1797949200000.0",
+          "event": "RANGE_REJECTED",
+          "stage": "RANGE_FILTER",
+          "status": "NO_SETUP",
+          "candle": {
+            "open": 57.451,
+            "high": 57.462,
+            "low": 57.361,
+            "close": 57.366
+          },
+          "range": {
+            "high": 57.5135,
+            "low": 57.0265,
+            "width_pct": 0.8503579535533471,
+            "quality": {
+              "normalized_close_drift": 0.982121362316786,
+              "mean_candle_overlap": 0.4644314998758953,
+              "upper_boundary_touches": 2,
+              "lower_boundary_touches": 2,
+              "base_candles": 28,
+              "quality_pass": false,
+              "pivot_cluster_tolerance": 0.10029999999999574
+            }
+          },
+          "rejection_reasons": [
+            "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+          ]
+        },
+        {
+          "time": "1797949500000.0",
+          "event": "RANGE_REJECTED",
+          "stage": "RANGE_FILTER",
+          "status": "NO_SETUP",
+          "candle": {
+            "open": 57.409,
+            "high": 57.418,
+            "low": 57.262,
+            "close": 57.266
+          },
+          "range": {
+            "high": 57.5135,
+            "low": 57.0265,
+            "width_pct": 0.8503579535533471,
+            "quality": {
+              "normalized_close_drift": 0.9772711180344109,
+              "mean_candle_overlap": 0.4537452817126252,
+              "upper_boundary_touches": 2,
+              "lower_boundary_touches": 3,
+              "base_candles": 29,
+              "quality_pass": false,
+              "pivot_cluster_tolerance": 0.09264999999999546
+            }
+          },
+          "rejection_reasons": [
+            "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+          ]
+        },
+        {
+          "time": "1797949800000.0",
+          "event": "RANGE_REJECTED",
+          "stage": "RANGE_FILTER",
+          "status": "NO_SETUP",
+          "candle": {
+            "open": 57.294,
+            "high": 57.642,
+            "low": 57.259,
+            "close": 57.484
+          },
+          "range": {
+            "high": 57.5135,
+            "low": 57.0265,
+            "width_pct": 0.8503579535533471,
+            "quality": {
+              "normalized_close_drift": 0.9621530767702193,
+              "mean_candle_overlap": 0.43102247798554616,
+              "upper_boundary_touches": 3,
+              "lower_boundary_touches": 3,
+              "base_candles": 31,
+              "quality_pass": false,
+              "pivot_cluster_tolerance": 0.09264999999999546
+            }
+          },
+          "rejection_reasons": [
+            "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+          ]
+        },
+        {
+          "time": "1797950100000.0",
+          "event": "RANGE_REJECTED",
+          "stage": "RANGE_FILTER",
+          "status": "NO_SETUP",
+          "candle": {
+            "open": 57.492,
+            "high": 57.629,
+            "low": 57.442,
+            "close": 57.504
+          },
+          "range": {
+            "high": 57.5135,
+            "low": 57.047333333333334,
+            "width_pct": 0.81383253438857,
+            "quality": {
+              "normalized_close_drift": 0.9991836172828439,
+              "mean_candle_overlap": 0.4184680881422245,
+              "upper_boundary_touches": 3,
+              "lower_boundary_touches": 3,
+              "base_candles": 33,
+              "quality_pass": false,
+              "pivot_cluster_tolerance": 0.0985999999999997
+            }
+          },
+          "rejection_reasons": [
+            "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+          ]
+        },
+        {
+          "time": "1797950400000.0",
+          "event": "RANGE_REJECTED",
+          "stage": "RANGE_FILTER",
+          "status": "NO_SETUP",
+          "candle": {
+            "open": 57.496,
+            "high": 57.557,
+            "low": 57.447,
+            "close": 57.533
+          },
+          "range": {
+            "high": 57.5135,
+            "low": 57.047333333333334,
+            "width_pct": 0.81383253438857,
+            "quality": {
+              "normalized_close_drift": 0.6174674478415842,
+              "mean_candle_overlap": 0.421755393419385,
+              "upper_boundary_touches": 3,
+              "lower_boundary_touches": 3,
+              "base_candles": 31,
+              "quality_pass": false,
+              "pivot_cluster_tolerance": 0.10029999999999574
+            }
+          },
+          "rejection_reasons": [
+            "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+          ]
+        },
+        {
+          "time": "1797950700000.0",
+          "event": "RANGE_REJECTED",
+          "stage": "RANGE_FILTER",
+          "status": "NO_SETUP",
+          "candle": {
+            "open": 57.537,
+            "high": 57.576,
+            "low": 57.411,
+            "close": 57.569
+          },
+          "range": {
+            "high": 57.5135,
+            "low": 57.047333333333334,
+            "width_pct": 0.81383253438857,
+            "quality": {
+              "normalized_close_drift": 0.43903894725916276,
+              "mean_candle_overlap": 0.40826821620363385,
+              "upper_boundary_touches": 3,
+              "lower_boundary_touches": 3,
+              "base_candles": 31,
+              "quality_pass": false,
+              "pivot_cluster_tolerance": 0.10625
+            }
+          },
+          "rejection_reasons": [
+            "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+          ]
+        },
+        {
+          "time": "1797951000000.0",
+          "event": "CANDLE_EVALUATED",
+          "stage": "NO_MANIPULATION",
+          "previous_stage": "NO_MANIPULATION",
+          "status": "WAIT",
+          "candle": {
+            "open": 57.554,
+            "high": 57.646,
+            "low": 57.392,
+            "close": 57.398
+          },
+          "range": {
+            "high": 57.525,
+            "low": 57.047333333333334,
+            "width_pct": 0.8338255017936225,
+            "quality": {
+              "normalized_close_drift": 0.15246070514737753,
+              "mean_candle_overlap": 0.44357250738518383,
+              "upper_boundary_touches": 3,
+              "lower_boundary_touches": 3,
+              "base_candles": 27,
+              "quality_pass": true,
+              "pivot_cluster_tolerance": 0.10625
+            }
+          },
+          "poc": 57.29756944444444,
+          "sweep_time": null,
+          "reentry_time": null,
+          "above_poc_time": null,
+          "retest_time": null,
+          "confirmation_time": null,
+          "rejection_reasons": [
+            "NO_SWEEP_RECLAIM"
+          ]
+        },
+        {
+          "time": "1797951300000.0",
+          "event": "CANDLE_EVALUATED",
+          "stage": "NO_MANIPULATION",
+          "previous_stage": "NO_MANIPULATION",
+          "status": "WAIT",
+          "candle": {
+            "open": 57.398,
+            "high": 57.648,
+            "low": 57.398,
+            "close": 57.639
+          },
+          "range": {
+            "high": 57.52766666666667,
+            "low": 57.047333333333334,
+            "width_pct": 0.8384609789802908,
+            "quality": {
+              "normalized_close_drift": 0.15259564370620837,
+              "mean_candle_overlap": 0.4204378156917766,
+              "upper_boundary_touches": 4,
+              "lower_boundary_touches": 3,
+              "base_candles": 30,
+              "quality_pass": true,
+              "pivot_cluster_tolerance": 0.10625
+            }
+          },
+          "poc": 57.29756944444444,
+          "sweep_time": null,
+          "reentry_time": null,
+          "above_poc_time": null,
+          "retest_time": null,
+          "confirmation_time": null,
+          "rejection_reasons": [
+            "NO_SWEEP_RECLAIM"
+          ]
+        },
+        {
+          "time": "1797951600000.0",
+          "event": "CANDLE_EVALUATED",
+          "stage": "NO_MANIPULATION",
+          "previous_stage": "NO_MANIPULATION",
+          "status": "WAIT",
+          "candle": {
+            "open": 57.639,
+            "high": 57.639,
+            "low": 57.448,
+            "close": 57.448
+          },
+          "range": {
+            "high": 57.540499999999994,
+            "low": 57.047333333333334,
+            "width_pct": 0.8607661953639526,
+            "quality": {
+              "normalized_close_drift": 0.049839764132804054,
+              "mean_candle_overlap": 0.4366141391777006,
+              "upper_boundary_touches": 4,
+              "lower_boundary_touches": 3,
+              "base_candles": 29,
+              "quality_pass": true,
+              "pivot_cluster_tolerance": 0.11390000000000029
+            }
+          },
+          "poc": 57.29756944444444,
+          "sweep_time": null,
+          "reentry_time": null,
+          "above_poc_time": null,
+          "retest_time": null,
+          "confirmation_time": null,
+          "rejection_reasons": [
+            "NO_SWEEP_RECLAIM"
+          ]
+        },
+        {
+          "time": "1797951900000.0",
+          "event": "CANDLE_EVALUATED",
+          "stage": "NO_MANIPULATION",
+          "previous_stage": "NO_MANIPULATION",
+          "status": "WAIT",
+          "candle": {
+            "open": 57.448,
+            "high": 57.603,
+            "low": 57.446,
+            "close": 57.498
+          },
+          "range": {
+            "high": 57.540499999999994,
+            "low": 57.047333333333334,
+            "width_pct": 0.8607661953639526,
+            "quality": {
+              "normalized_close_drift": 0.03759770628699745,
+              "mean_candle_overlap": 0.4383947086109352,
+              "upper_boundary_touches": 4,
+              "lower_boundary_touches": 3,
+              "base_candles": 30,
+              "quality_pass": true,
+              "pivot_cluster_tolerance": 0.11900000000000048
+            }
+          },
+          "poc": 57.29756944444444,
+          "sweep_time": null,
+          "reentry_time": null,
+          "above_poc_time": null,
+          "retest_time": null,
+          "confirmation_time": null,
+          "rejection_reasons": [
+            "NO_SWEEP_RECLAIM"
+          ]
+        },
+        {
+          "time": "1797952200000.0",
+          "event": "CANDLE_EVALUATED",
+          "stage": "NO_MANIPULATION",
+          "previous_stage": "NO_MANIPULATION",
+          "status": "WAIT",
+          "candle": {
+            "open": 57.498,
+            "high": 57.575,
+            "low": 57.457,
+            "close": 57.499
+          },
+          "range": {
+            "high": 57.57433333333333,
+            "low": 57.047333333333334,
+            "width_pct": 0.9195469152138088,
+            "quality": {
+              "normalized_close_drift": 0.1712309481544987,
+              "mean_candle_overlap": 0.4344764996481902,
+              "upper_boundary_touches": 4,
+              "lower_boundary_touches": 3,
+              "base_candles": 30,
+              "quality_pass": true,
+              "pivot_cluster_tolerance": 0.11900000000000048
+            }
+          },
+          "poc": 57.29756944444444,
+          "sweep_time": null,
+          "reentry_time": null,
+          "above_poc_time": null,
+          "retest_time": null,
+          "confirmation_time": null,
+          "rejection_reasons": [
+            "NO_SWEEP_RECLAIM"
+          ]
+        },
+        {
+          "time": "1797952500000.0",
+          "event": "CANDLE_EVALUATED",
+          "stage": "NO_MANIPULATION",
+          "previous_stage": "NO_MANIPULATION",
+          "status": "WAIT",
+          "candle": {
+            "open": 57.505,
+            "high": 57.567,
+            "low": 57.193,
+            "close": 57.193
+          },
+          "range": {
+            "high": 57.57433333333333,
+            "low": 57.047333333333334,
+            "width_pct": 0.9195469152138088,
+            "quality": {
+              "normalized_close_drift": 0.3294362490053305,
+              "mean_candle_overlap": 0.43509781061432945,
+              "upper_boundary_touches": 3,
+              "lower_boundary_touches": 3,
+              "base_candles": 30,
+              "quality_pass": true,
+              "pivot_cluster_tolerance": 0.13175000000000095
+            }
+          },
+          "poc": 57.29756944444444,
+          "sweep_time": null,
+          "reentry_time": null,
+          "above_poc_time": null,
+          "retest_time": null,
+          "confirmation_time": null,
+          "rejection_reasons": [
+            "NO_SWEEP_RECLAIM"
+          ]
+        },
+        {
+          "time": "1797952800000.0",
+          "event": "CANDLE_EVALUATED",
+          "stage": "NO_MANIPULATION",
+          "previous_stage": "NO_MANIPULATION",
+          "status": "WAIT",
+          "candle": {
+            "open": 57.193,
+            "high": 57.318,
+            "low": 57.07,
+            "close": 57.287
+          },
+          "range": {
+            "high": 57.599000000000004,
+            "low": 57.047333333333334,
+            "width_pct": 0.9623799569109687,
+            "quality": {
+              "normalized_close_drift": 0.3938680440502879,
+              "mean_candle_overlap": 0.43848026398320655,
+              "upper_boundary_touches": 3,
+              "lower_boundary_touches": 3,
+              "base_candles": 30,
+              "quality_pass": true,
+              "pivot_cluster_tolerance": 0.13175000000000095
+            }
+          },
+          "poc": 57.29756944444444,
+          "sweep_time": null,
+          "reentry_time": null,
+          "above_poc_time": null,
+          "retest_time": null,
+          "confirmation_time": null,
+          "rejection_reasons": [
+            "NO_SWEEP_RECLAIM"
+          ]
+        },
+        {
+          "time": "1797953100000.0",
+          "event": "RANGE_REJECTED",
+          "stage": "RANGE_FILTER",
+          "status": "NO_SETUP",
+          "candle": {
+            "open": 57.277,
+            "high": 57.388,
+            "low": 57.262,
+            "close": 57.375
+          },
+          "range": {
+            "high": 57.55625,
+            "low": 57.288,
+            "width_pct": 0.4671544287154157,
+            "quality": {
+              "normalized_close_drift": 0.5552169130920309,
+              "mean_candle_overlap": 0.45604332207887893,
+              "upper_boundary_touches": 5,
+              "lower_boundary_touches": 5,
+              "base_candles": 36,
+              "quality_pass": false,
+              "pivot_cluster_tolerance": 0.11900000000000048
+            }
+          },
+          "rejection_reasons": [
+            "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+          ]
+        },
+        {
+          "time": "1797953400000.0",
+          "event": "RANGE_REJECTED",
+          "stage": "RANGE_FILTER",
+          "status": "NO_SETUP",
+          "candle": {
+            "open": 57.368,
+            "high": 57.504,
+            "low": 57.283,
+            "close": 57.283
+          },
+          "range": {
+            "high": 57.324,
+            "low": 57.049499999999995,
+            "width_pct": 0.4800062951645326,
+            "quality": {
+              "normalized_close_drift": 1.8107103825136466,
+              "mean_candle_overlap": 0.45720795663561326,
+              "upper_boundary_touches": 3,
+              "lower_boundary_touches": 2,
+              "base_candles": 25,
+              "quality_pass": false,
+              "pivot_cluster_tolerance": 0.13259999999999897
+            }
+          },
+          "rejection_reasons": [
+            "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+          ]
+        },
+        {
+          "time": "1797953700000.0",
+          "event": "RANGE_REJECTED",
+          "stage": "RANGE_FILTER",
+          "status": "NO_SETUP",
+          "candle": {
+            "open": 57.299,
+            "high": 57.584,
+            "low": 57.281,
+            "close": 57.534
+          },
+          "range": {
+            "high": 57.61533333333333,
+            "low": 57.325500000000005,
+            "width_pct": 0.5043174386822095,
+            "quality": {
+              "normalized_close_drift": 1.569417706328014,
+              "mean_candle_overlap": 0.477641232082534,
+              "upper_boundary_touches": 2,
+              "lower_boundary_touches": 2,
+              "base_candles": 23,
+              "quality_pass": false,
+              "pivot_cluster_tolerance": 0.13345000000000304
+            }
+          },
+          "rejection_reasons": [
+            "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+          ]
+        },
+        {
+          "time": "1797954000000.0",
+          "event": "RANGE_REJECTED",
+          "stage": "RANGE_FILTER",
+          "status": "NO_SETUP",
+          "candle": {
+            "open": 57.536,
+            "high": 57.61,
+            "low": 57.516,
+            "close": 57.606
+          },
+          "range": {
+            "high": 57.61533333333333,
+            "low": 57.049499999999995,
+            "width_pct": 0.9869343841253347,
+            "quality": {
+              "normalized_close_drift": 0.8564631245043586,
+              "mean_candle_overlap": 0.4907706063176255,
+              "upper_boundary_touches": 2,
+              "lower_boundary_touches": 2,
+              "base_candles": 26,
+              "quality_pass": false,
+              "pivot_cluster_tolerance": 0.13259999999999897
+            }
+          },
+          "rejection_reasons": [
+            "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+          ]
+        },
+        {
+          "time": "1797954300000.0",
+          "event": "CANDLE_EVALUATED",
+          "stage": "NO_MANIPULATION",
+          "previous_stage": "NO_MANIPULATION",
+          "status": "WAIT",
+          "candle": {
+            "open": 57.61,
+            "high": 57.74,
+            "low": 57.586,
+            "close": 57.725
+          },
+          "range": {
+            "high": 57.599000000000004,
+            "low": 57.047333333333334,
+            "width_pct": 0.9623799569109687,
+            "quality": {
+              "normalized_close_drift": 0.37249243936551085,
+              "mean_candle_overlap": 0.485875020439946,
+              "upper_boundary_touches": 6,
+              "lower_boundary_touches": 3,
+              "base_candles": 37,
+              "quality_pass": true,
+              "pivot_cluster_tolerance": 0.13259999999999897
+            }
+          },
+          "poc": 57.29756944444444,
+          "sweep_time": null,
+          "reentry_time": null,
+          "above_poc_time": null,
+          "retest_time": null,
+          "confirmation_time": null,
+          "rejection_reasons": [
+            "NO_SWEEP_RECLAIM"
+          ]
+        },
+        {
+          "time": "1797954600000.0",
+          "event": "CANDLE_EVALUATED",
+          "stage": "NO_MANIPULATION",
+          "previous_stage": "NO_MANIPULATION",
+          "status": "WAIT",
+          "candle": {
+            "open": 57.724,
+            "high": 57.745,
+            "low": 57.635,
+            "close": 57.652
+          },
+          "range": {
+            "high": 57.599000000000004,
+            "low": 57.047333333333334,
+            "width_pct": 0.9623799569109687,
+            "quality": {
+              "normalized_close_drift": 0.3993292959237291,
+              "mean_candle_overlap": 0.474843365042094,
+              "upper_boundary_touches": 5,
+              "lower_boundary_touches": 4,
+              "base_candles": 37,
+              "quality_pass": true,
+              "pivot_cluster_tolerance": 0.13345000000000304
+            }
+          },
+          "poc": 57.29756944444444,
+          "sweep_time": null,
+          "reentry_time": null,
+          "above_poc_time": null,
+          "retest_time": null,
+          "confirmation_time": null,
+          "rejection_reasons": [
+            "NO_SWEEP_RECLAIM"
+          ]
+        },
+        {
+          "time": "1797954900000.0",
+          "event": "RANGE_REJECTED",
+          "stage": "RANGE_FILTER",
+          "status": "NO_SETUP",
+          "candle": {
+            "open": 57.629,
+            "high": 57.688,
+            "low": 57.525,
+            "close": 57.642
+          },
+          "range": {
+            "high": 57.61533333333333,
+            "low": 57.047333333333334,
+            "width_pct": 0.9907322348453979,
+            "quality": {
+              "normalized_close_drift": 0.4266523751327342,
+              "mean_candle_overlap": 0.46441518385919545,
+              "upper_boundary_touches": 4,
+              "lower_boundary_touches": 4,
+              "base_candles": 37,
+              "quality_pass": false,
+              "pivot_cluster_tolerance": 0.13259999999999897
+            }
+          },
+          "rejection_reasons": [
+            "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+          ]
+        },
+        {
+          "time": "1797955200000.0",
+          "event": "CANDLE_EVALUATED",
+          "stage": "NO_MANIPULATION",
+          "previous_stage": "NO_MANIPULATION",
+          "status": "WAIT",
+          "candle": {
+            "open": 57.625,
+            "high": 57.768,
+            "low": 57.596,
+            "close": 57.663
+          },
+          "range": {
+            "high": 57.61533333333333,
+            "low": 57.047333333333334,
+            "width_pct": 0.9907322348453979,
+            "quality": {
+              "normalized_close_drift": 0.39908180921502684,
+              "mean_candle_overlap": 0.46359002476896455,
+              "upper_boundary_touches": 4,
+              "lower_boundary_touches": 4,
+              "base_candles": 38,
+              "quality_pass": true,
+              "pivot_cluster_tolerance": 0.13345000000000304
+            }
+          },
+          "poc": 57.29756944444444,
+          "sweep_time": null,
+          "reentry_time": null,
+          "above_poc_time": null,
+          "retest_time": null,
+          "confirmation_time": null,
+          "rejection_reasons": [
+            "NO_SWEEP_RECLAIM"
+          ]
+        },
+        {
+          "time": "1797955500000.0",
+          "event": "RANGE_REJECTED",
+          "stage": "RANGE_FILTER",
+          "status": "NO_SETUP",
+          "candle": {
+            "open": 57.653,
+            "high": 57.664,
+            "low": 57.378,
+            "close": 57.403
+          },
+          "range": {
+            "high": 57.61533333333333,
+            "low": 57.053,
+            "width_pct": 0.9807996976788157,
+            "quality": {
+              "normalized_close_drift": 0.5903410820423267,
+              "mean_candle_overlap": 0.4767511771362866,
+              "upper_boundary_touches": 3,
+              "lower_boundary_touches": 4,
+              "base_candles": 36,
+              "quality_pass": false,
+              "pivot_cluster_tolerance": 0.1359999999999971
+            }
+          },
+          "rejection_reasons": [
+            "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+          ]
+        },
+        {
+          "time": "1797955800000.0",
+          "event": "RANGE_REJECTED",
+          "stage": "RANGE_FILTER",
+          "status": "NO_SETUP",
+          "candle": {
+            "open": 57.414,
+            "high": 57.414,
+            "low": 57.192,
+            "close": 57.196
+          },
+          "range": {
+            "high": 57.61533333333333,
+            "low": 57.05633333333333,
+            "width_pct": 0.9749574873188751,
+            "quality": {
+              "normalized_close_drift": 0.690413553614644,
+              "mean_candle_overlap": 0.4626859030057209,
+              "upper_boundary_touches": 3,
+              "lower_boundary_touches": 4,
+              "base_candles": 34,
+              "quality_pass": false,
+              "pivot_cluster_tolerance": 0.1359999999999971
+            }
+          },
+          "rejection_reasons": [
+            "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+          ]
+        },
+        {
+          "time": "1797956100000.0",
+          "event": "RANGE_REJECTED",
+          "stage": "RANGE_FILTER",
+          "status": "NO_SETUP",
+          "candle": {
+            "open": 57.19,
+            "high": 57.348,
+            "low": 57.17,
+            "close": 57.267
+          },
+          "range": {
+            "high": 57.61533333333333,
+            "low": 57.05633333333333,
+            "width_pct": 0.9749574873188751,
+            "quality": {
+              "normalized_close_drift": 0.7984425970746034,
+              "mean_candle_overlap": 0.4460711195370054,
+              "upper_boundary_touches": 3,
+              "lower_boundary_touches": 3,
+              "base_candles": 34,
+              "quality_pass": false,
+              "pivot_cluster_tolerance": 0.13345000000000304
+            }
+          },
+          "rejection_reasons": [
+            "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+          ]
+        },
+        {
+          "time": "1797956400000.0",
+          "event": "RANGE_REJECTED",
+          "stage": "RANGE_FILTER",
+          "status": "NO_SETUP",
+          "candle": {
+            "open": 57.261,
+            "high": 57.345,
+            "low": 57.245,
+            "close": 57.267
+          },
+          "range": {
+            "high": 57.61533333333333,
+            "low": 57.05633333333333,
+            "width_pct": 0.9749574873188751,
+            "quality": {
+              "normalized_close_drift": 0.8048195306745196,
+              "mean_candle_overlap": 0.4582514344521109,
+              "upper_boundary_touches": 3,
+              "lower_boundary_touches": 3,
+              "base_candles": 34,
+              "quality_pass": false,
+              "pivot_cluster_tolerance": 0.13259999999999897
+            }
+          },
+          "rejection_reasons": [
+            "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+          ]
+        },
+        {
+          "time": "1797956700000.0",
+          "event": "RANGE_REJECTED",
+          "stage": "RANGE_FILTER",
+          "status": "NO_SETUP",
+          "candle": {
+            "open": 57.265,
+            "high": 57.418,
+            "low": 57.265,
+            "close": 57.372
+          },
+          "range": {
+            "high": 57.61533333333333,
+            "low": 57.325500000000005,
+            "width_pct": 0.5043174386822095,
+            "quality": {
+              "normalized_close_drift": 1.587374179113894,
+              "mean_candle_overlap": 0.4460105034771121,
+              "upper_boundary_touches": 3,
+              "lower_boundary_touches": 3,
+              "base_candles": 34,
+              "quality_pass": false,
+              "pivot_cluster_tolerance": 0.13345000000000304
+            }
+          },
+          "rejection_reasons": [
+            "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+          ]
+        },
+        {
+          "time": "1797957000000.0",
+          "event": "RANGE_REJECTED",
+          "stage": "RANGE_FILTER",
+          "status": "NO_SETUP",
+          "candle": {
+            "open": 57.364,
+            "high": 57.563,
+            "low": 57.332,
+            "close": 57.535
+          },
+          "range": {
+            "high": 57.61533333333333,
+            "low": 57.325500000000005,
+            "width_pct": 0.5043174386822095,
+            "quality": {
+              "normalized_close_drift": 1.5688297630726045,
+              "mean_candle_overlap": 0.44643156228597164,
+              "upper_boundary_touches": 3,
+              "lower_boundary_touches": 3,
+              "base_candles": 34,
+              "quality_pass": false,
+              "pivot_cluster_tolerance": 0.1359999999999971
+            }
+          },
+          "rejection_reasons": [
+            "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+          ]
+        },
+        {
+          "time": "1797957300000.0",
+          "event": "RANGE_REJECTED",
+          "stage": "RANGE_FILTER",
+          "status": "NO_SETUP",
+          "candle": {
+            "open": 57.535,
+            "high": 57.571,
+            "low": 57.48,
+            "close": 57.483
+          },
+          "range": {
+            "high": 57.61533333333333,
+            "low": 57.05633333333333,
+            "width_pct": 0.9749574873188751,
+            "quality": {
+              "normalized_close_drift": 0.8785787228495012,
+              "mean_candle_overlap": 0.4371511673385179,
+              "upper_boundary_touches": 4,
+              "lower_boundary_touches": 3,
+              "base_candles": 38,
+              "quality_pass": false,
+              "pivot_cluster_tolerance": 0.1359999999999971
+            }
+          },
+          "rejection_reasons": [
+            "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+          ]
+        },
+        {
+          "time": "1797957600000.0",
+          "event": "RANGE_REJECTED",
+          "stage": "RANGE_FILTER",
+          "status": "NO_SETUP",
+          "candle": {
+            "open": 57.471,
+            "high": 57.557,
+            "low": 57.412,
+            "close": 57.527
+          },
+          "range": {
+            "high": 57.61533333333333,
+            "low": 57.053,
+            "width_pct": 0.9807996976788157,
+            "quality": {
+              "normalized_close_drift": 0.7754771577692894,
+              "mean_candle_overlap": 0.44487959946163,
+              "upper_boundary_touches": 4,
+              "lower_boundary_touches": 4,
+              "base_candles": 41,
+              "quality_pass": false,
+              "pivot_cluster_tolerance": 0.13855000000000323
+            }
+          },
+          "rejection_reasons": [
+            "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+          ]
+        },
+        {
+          "time": "1797957900000.0",
+          "event": "RANGE_REJECTED",
+          "stage": "RANGE_FILTER",
+          "status": "NO_SETUP",
+          "candle": {
+            "open": 57.541,
+            "high": 57.57,
+            "low": 57.47,
+            "close": 57.493
+          },
+          "range": {
+            "high": 57.61533333333333,
+            "low": 57.05633333333333,
+            "width_pct": 0.9749574873188751,
+            "quality": {
+              "normalized_close_drift": 0.7063010727219419,
+              "mean_candle_overlap": 0.43864098379678484,
+              "upper_boundary_touches": 4,
+              "lower_boundary_touches": 5,
+              "base_candles": 41,
+              "quality_pass": false,
+              "pivot_cluster_tolerance": 0.13855000000000323
+            }
+          },
+          "rejection_reasons": [
+            "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+          ]
+        },
+        {
+          "time": "1797958200000.0",
+          "event": "RANGE_REJECTED",
+          "stage": "RANGE_FILTER",
+          "status": "NO_SETUP",
+          "candle": {
+            "open": 57.496,
+            "high": 57.528,
+            "low": 57.4,
+            "close": 57.457
+          },
+          "range": {
+            "high": 57.61533333333333,
+            "low": 57.053,
+            "width_pct": 0.9807996976788157,
+            "quality": {
+              "normalized_close_drift": 0.5963555446860056,
+              "mean_candle_overlap": 0.4403553547037472,
+              "upper_boundary_touches": 5,
+              "lower_boundary_touches": 5,
+              "base_candles": 46,
+              "quality_pass": false,
+              "pivot_cluster_tolerance": 0.1359999999999971
+            }
+          },
+          "rejection_reasons": [
+            "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+          ]
+        },
+        {
+          "time": "1797958500000.0",
+          "event": "SHADOW_TRUE_RANGE_CANDIDATE",
+          "stage": "RANGE_OBSERVATION",
+          "status": "OBSERVE_ONLY",
+          "symbol": "SOL",
+          "range": {
+            "high": 57.768,
+            "low": 57.0764
+          },
+          "metrics": {
+            "upper_rejections": 4,
+            "lower_rejections": 4,
+            "inside_close_ratio": 1.0,
+            "normalized_drift": 0.1280205075923196,
+            "alternating_swings": 5
+          }
+        },
+        {
+          "time": "1797958500000.0",
+          "event": "CANDLE_EVALUATED",
+          "stage": "NO_MANIPULATION",
+          "previous_stage": "NO_MANIPULATION",
+          "status": "WAIT",
+          "candle": {
+            "open": 57.457,
+            "high": 57.502,
+            "low": 57.424,
+            "close": 57.424
+          },
+          "range": {
+            "high": 57.61533333333333,
+            "low": 57.047333333333334,
+            "width_pct": 0.9907322348453979,
+            "quality": {
+              "normalized_close_drift": 0.1777177500017039,
+              "mean_candle_overlap": 0.4370580234147344,
+              "upper_boundary_touches": 7,
+              "lower_boundary_touches": 4,
+              "base_candles": 59,
+              "quality_pass": true,
+              "pivot_cluster_tolerance": 0.13090000000000293
+            }
+          },
+          "poc": 57.29756944444444,
+          "sweep_time": null,
+          "reentry_time": null,
+          "above_poc_time": null,
+          "retest_time": null,
+          "confirmation_time": null,
+          "rejection_reasons": [
+            "NO_SWEEP_RECLAIM"
+          ]
+        }
+      ]
     },
     "XRP": {
       "symbol": "XRP",
@@ -4453,9 +6461,8 @@
       "range_low": 0.0030995,
       "range_pct": 0.6271608908900995,
       "status": "NO_SETUP",
-      "last_candle": "1797958200000.0",
+      "last_candle": "1797958500000.0",
       "rejection_reasons": [
-        "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH",
         "RANGE_CANDLE_OVERLAP_TOO_LOW"
       ],
       "adaptive_range": {
@@ -4464,8 +6471,8 @@
         "max": 60,
         "reference": 36,
         "short_volatility_pct": 0.0644537544311902,
-        "baseline_volatility_pct": 0.12822568048602348,
-        "volatility_ratio": 0.5026587044567536
+        "baseline_volatility_pct": 0.1285976489430983,
+        "volatility_ratio": 0.5012047651019623
       },
       "range_detection": {
         "method": "5-candle swing pivots + at least 2 distinct upper/lower rejection events",
@@ -4495,8 +6502,8 @@
         "width_pct": 1.077776884098787,
         "upper_rejections": 3,
         "lower_rejections": 2,
-        "inside_close_ratio": 0.9333333333333333,
-        "normalized_drift": 0.23303156349400106,
+        "inside_close_ratio": 0.95,
+        "normalized_drift": 0.206214827501831,
         "alternating_swings": 3,
         "lower_zone_visits": 2,
         "upper_zone_visits": 2,
@@ -4530,7 +6537,7 @@
       "long_trigger_score_pct": 0,
       "long_trigger_score_label": "Zone candidate · surveillance uniquement",
       "range_quality": {
-        "normalized_close_drift": 0.40033627574610225,
+        "normalized_close_drift": 0.3542664985287847,
         "mean_candle_overlap": 0.23379250222470138,
         "upper_boundary_touches": 6,
         "lower_boundary_touches": 4,
@@ -4547,20 +6554,18 @@
           "max_range_width_pct": 5.0
         },
         "measurements": {
-          "normalized_close_drift": 0.40033627574610225,
+          "normalized_close_drift": 0.3542664985287847,
           "mean_candle_overlap": 0.23379250222470138,
           "upper_boundary_rejections": 6,
           "lower_boundary_rejections": 4,
           "range_width_pct": 0.6271608908900995
         },
         "failed_checks": [
-          "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH",
           "RANGE_CANDLE_OVERLAP_TOO_LOW"
         ],
         "note": "Audit only: thresholds unchanged; use replay/outcomes before changing entry filters."
       },
       "range_quality_reasons": [
-        "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH",
         "RANGE_CANDLE_OVERLAP_TOO_LOW"
       ]
     },
@@ -4570,22 +6575,22 @@
       "range_low": 65.06899999999999,
       "range_pct": 0.7477814591843805,
       "status": "NO_SETUP",
-      "last_candle": "1797958200000.0",
+      "last_candle": "1797958500000.0",
       "rejection_reasons": [
         "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
       ],
       "adaptive_range": {
-        "candles": 60,
+        "candles": 58,
         "min": 12,
         "max": 60,
         "reference": 36,
         "short_volatility_pct": 0.24162445982992067,
-        "baseline_volatility_pct": 0.4176855886676105,
-        "volatility_ratio": 0.5784840712380974
+        "baseline_volatility_pct": 0.38639051860903817,
+        "volatility_ratio": 0.6253374453900711
       },
       "range_detection": {
         "method": "5-candle swing pivots + at least 2 distinct upper/lower rejection events",
-        "cluster_tolerance": 0.18189999999999884,
+        "cluster_tolerance": 0.18275000000000288,
         "upper_pivot_cluster": [
           65.425,
           65.471,
@@ -4610,17 +6615,17 @@
       },
       "shadow_true_range": {
         "valid": false,
-        "high": 66.087,
+        "high": 66.045,
         "low": 65.06899999999999,
-        "width_pct": 1.5523498734331862,
+        "width_pct": 1.4887807556782853,
         "upper_rejections": 2,
         "lower_rejections": 6,
-        "inside_close_ratio": 0.8833333333333333,
-        "normalized_drift": 1.0352346291345753,
+        "inside_close_ratio": 0.8620689655172413,
+        "normalized_drift": 1.0448520182809233,
         "alternating_swings": 3,
         "lower_zone_visits": 2,
         "upper_zone_visits": 2,
-        "lookback_candles": 60,
+        "lookback_candles": 58,
         "rejection_reasons": [
           "BOUNDARIES_NOT_HORIZONTAL"
         ],
@@ -4630,13 +6635,13 @@
       "long_trigger_score_label": "Indice de progression non calibré",
       "long_trigger_stage": "WAITING_FOR_SWEEP_RECLAIM",
       "range_quality": {
-        "normalized_close_drift": 2.1577986332084063,
-        "mean_candle_overlap": 0.4464567689728128,
+        "normalized_close_drift": 2.087992567244407,
+        "mean_candle_overlap": 0.451894219914906,
         "upper_boundary_touches": 5,
         "lower_boundary_touches": 6,
-        "base_candles": 60,
+        "base_candles": 58,
         "quality_pass": false,
-        "pivot_cluster_tolerance": 0.18189999999999884
+        "pivot_cluster_tolerance": 0.18275000000000288
       },
       "range_filter_audit": {
         "thresholds": {
@@ -4647,8 +6652,8 @@
           "max_range_width_pct": 5.0
         },
         "measurements": {
-          "normalized_close_drift": 2.1577986332084063,
-          "mean_candle_overlap": 0.4464567689728128,
+          "normalized_close_drift": 2.087992567244407,
+          "mean_candle_overlap": 0.451894219914906,
           "upper_boundary_rejections": 5,
           "lower_boundary_rejections": 6,
           "range_width_pct": 0.7477814591843805
@@ -4666,37 +6671,36 @@
         "high": 65.78333333333335,
         "low": 65.018,
         "poc": 65.54416666666667,
-        "expires_in_bars": 1
+        "expires_in_bars": 0
       },
       "long_trigger_score_note": "Range validé surveillé; aucun sweep/reclaim confirmé pour le moment."
     },
     "ZEC": {
       "symbol": "ZEC",
-      "range_high": 610.1600000000001,
+      "range_high": 609.6133333333333,
       "range_low": 605.895,
-      "range_pct": 0.7014485364560156,
+      "range_pct": 0.6118153584577146,
       "status": "NO_SETUP",
-      "last_candle": "1797958200000.0",
+      "last_candle": "1797958500000.0",
       "rejection_reasons": [
         "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
       ],
       "adaptive_range": {
-        "candles": 50,
+        "candles": 60,
         "min": 12,
         "max": 60,
         "reference": 36,
-        "short_volatility_pct": 0.3378937953423599,
-        "baseline_volatility_pct": 0.4674561850189732,
-        "volatility_ratio": 0.7228352221473878
+        "short_volatility_pct": 0.2666136751287551,
+        "baseline_volatility_pct": 0.45427909823051815,
+        "volatility_ratio": 0.5868939957115645
       },
       "range_detection": {
         "method": "5-candle swing pivots + at least 2 distinct upper/lower rejection events",
-        "cluster_tolerance": 2.3205000000000156,
+        "cluster_tolerance": 2.125,
         "upper_pivot_cluster": [
           608.61,
           609.38,
-          610.85,
-          611.8
+          610.85
         ],
         "lower_pivot_cluster": [
           604.32,
@@ -4704,63 +6708,43 @@
           606.6,
           607.37
         ],
-        "upper_pivot_count": 4,
+        "upper_pivot_count": 3,
         "lower_pivot_count": 4,
         "upper_defended_touches": 5,
-        "lower_defended_touches": 4,
+        "lower_defended_touches": 5,
         "min_distinct_rejections_per_boundary": 2,
         "rejection_event_min_separation_candles": 4,
         "lookback_mode": "extended_adaptive_up_to_60"
       },
       "shadow_true_range": {
         "valid": false,
-        "high": 618.54,
+        "high": 618.27,
         "low": 605.895,
-        "width_pct": 2.0654424285486748,
-        "upper_rejections": 2,
-        "lower_rejections": 4,
-        "inside_close_ratio": 0.92,
-        "normalized_drift": 0.6481241132277351,
+        "width_pct": 2.021786278810455,
+        "upper_rejections": 4,
+        "lower_rejections": 5,
+        "inside_close_ratio": 0.9166666666666666,
+        "normalized_drift": 0.900571617817519,
         "alternating_swings": 3,
         "lower_zone_visits": 2,
         "upper_zone_visits": 2,
-        "lookback_candles": 50,
+        "lookback_candles": 60,
         "rejection_reasons": [
           "BOUNDARIES_NOT_HORIZONTAL"
         ],
         "method": "shadow_true_range_v1"
       },
-      "range_candidate": {
-        "status": "OBSERVE_ONLY",
-        "high": 618.54,
-        "low": 605.895,
-        "poc": 613.5346875,
-        "width_pct": 2.0654424285486748,
-        "quality": {
-          "valid": true,
-          "rejection_reasons": [],
-          "thresholds": {
-            "min_width_pct": 0.15,
-            "max_width_pct": 5.0,
-            "min_inside_close_ratio": 0.85,
-            "min_rejections_each_boundary": 1,
-            "max_normalized_drift": 0.85,
-            "min_alternating_swings": 1
-          }
-        },
-        "note": "Zone candidate à surveiller; aucune validation d'entrée."
-      },
-      "long_trigger_stage": "WAITING_FOR_SWEEP_RECLAIM",
       "long_trigger_score_pct": 15,
       "long_trigger_score_label": "Indice de progression non calibré",
+      "long_trigger_stage": "WAITING_FOR_SWEEP_RECLAIM",
       "range_quality": {
-        "normalized_close_drift": 1.9215778222191107,
-        "mean_candle_overlap": 0.4035945758375462,
+        "normalized_close_drift": 2.997195993857027,
+        "mean_candle_overlap": 0.41061827726116423,
         "upper_boundary_touches": 5,
-        "lower_boundary_touches": 4,
-        "base_candles": 50,
+        "lower_boundary_touches": 5,
+        "base_candles": 60,
         "quality_pass": false,
-        "pivot_cluster_tolerance": 2.3205000000000156
+        "pivot_cluster_tolerance": 2.125
       },
       "range_filter_audit": {
         "thresholds": {
@@ -4771,11 +6755,11 @@
           "max_range_width_pct": 5.0
         },
         "measurements": {
-          "normalized_close_drift": 1.9215778222191107,
-          "mean_candle_overlap": 0.4035945758375462,
+          "normalized_close_drift": 2.997195993857027,
+          "mean_candle_overlap": 0.41061827726116423,
           "upper_boundary_rejections": 5,
-          "lower_boundary_rejections": 4,
-          "range_width_pct": 0.7014485364560156
+          "lower_boundary_rejections": 5,
+          "range_width_pct": 0.6118153584577146
         },
         "failed_checks": [
           "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
@@ -4790,17 +6774,17 @@
         "high": 614.04,
         "low": 605.4033333333333,
         "poc": 611.1876041666667,
-        "expires_in_bars": 9
+        "expires_in_bars": 8
       },
       "long_trigger_score_note": "Range validé surveillé; aucun sweep/reclaim confirmé pour le moment."
     }
   },
   "last_evaluated_candle_by_symbol": {
-    "SOL": "1797958200000.0",
+    "SOL": "1797958500000.0",
     "XRP": "1797956100000.0",
-    "kSHIB": "1797958200000.0",
-    "HYPE": "1797958200000.0",
-    "ZEC": "1797958200000.0"
+    "kSHIB": "1797958500000.0",
+    "HYPE": "1797958500000.0",
+    "ZEC": "1797958500000.0"
   },
   "range_history": [
     {
@@ -5136,17 +7120,17 @@
     {
       "id": "SOL:1797941400000:1797951000000",
       "symbol": "SOL",
-      "start": 1797940800000,
-      "end": 1797953700000,
+      "start": 1797939300000,
+      "end": 1797957000000,
       "high": 57.61533333333333,
       "low": 57.047333333333334,
-      "last_seen_eval": 1797955200000,
-      "samples": 10,
-      "merge_count": 9,
-      "status": "RECENT",
+      "last_seen_eval": 1797958500000,
+      "samples": 11,
+      "merge_count": 10,
+      "status": "ACTIVE",
       "validated": true,
       "poc": 57.29756944444444,
-      "poc_time": 1797953400000
+      "poc_time": 1797956700000
     },
     {
       "id": "XRP:1797942900000:1797951900000",
@@ -5180,69 +7164,12 @@
     }
   ],
   "active_range_by_symbol": {
-    "XRP": "XRP:1797942900000:1797951900000"
+    "XRP": "XRP:1797942900000:1797951900000",
+    "SOL": "SOL:1797941400000:1797951000000"
   },
   "setup_by_symbol": {},
   "decision_trace_by_symbol": {
     "SOL": [
-      {
-        "time": "1797889200000.0",
-        "event": "RANGE_REJECTED",
-        "stage": "RANGE_FILTER",
-        "status": "NO_SETUP",
-        "candle": {
-          "open": 57.366,
-          "high": 57.458,
-          "low": 57.333,
-          "close": 57.442
-        },
-        "range": {
-          "high": 57.4005,
-          "low": 57.11033333333334,
-          "width_pct": 0.5067933892717531,
-          "quality": {
-            "normalized_close_drift": 1.2811735077099897,
-            "mean_candle_overlap": 0.3702716651097835,
-            "upper_boundary_touches": 4,
-            "lower_boundary_touches": 4,
-            "base_candles": 39,
-            "quality_pass": false,
-            "pivot_cluster_tolerance": 0.08924999999999735
-          }
-        },
-        "rejection_reasons": [
-          "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
-        ]
-      },
-      {
-        "time": "1797889500000.0",
-        "event": "RANGE_REJECTED",
-        "stage": "RANGE_FILTER",
-        "status": "NO_SETUP",
-        "candle": {
-          "open": 57.444,
-          "high": 57.532,
-          "low": 57.425,
-          "close": 57.529
-        },
-        "range": {
-          "high": 57.4005,
-          "low": 57.11033333333334,
-          "width_pct": 0.5067933892717531,
-          "quality": {
-            "normalized_close_drift": 1.1091016346616627,
-            "mean_candle_overlap": 0.3717789361097583,
-            "upper_boundary_touches": 4,
-            "lower_boundary_touches": 3,
-            "base_candles": 36,
-            "quality_pass": false,
-            "pivot_cluster_tolerance": 0.0926500000000015
-          }
-        },
-        "rejection_reasons": [
-          "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
-        ]
-      },
       {
         "entry_reference": 57.529,
         "range_high": 57.4005,
@@ -11047,6 +12974,60 @@
         },
         "rejection_reasons": [
           "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+        ]
+      },
+      {
+        "time": "1797958500000.0",
+        "event": "SHADOW_TRUE_RANGE_CANDIDATE",
+        "stage": "RANGE_OBSERVATION",
+        "status": "OBSERVE_ONLY",
+        "symbol": "SOL",
+        "range": {
+          "high": 57.768,
+          "low": 57.0764
+        },
+        "metrics": {
+          "upper_rejections": 4,
+          "lower_rejections": 4,
+          "inside_close_ratio": 1.0,
+          "normalized_drift": 0.1280205075923196,
+          "alternating_swings": 5
+        }
+      },
+      {
+        "time": "1797958500000.0",
+        "event": "CANDLE_EVALUATED",
+        "stage": "NO_MANIPULATION",
+        "previous_stage": "NO_MANIPULATION",
+        "status": "WAIT",
+        "candle": {
+          "open": 57.457,
+          "high": 57.502,
+          "low": 57.424,
+          "close": 57.424
+        },
+        "range": {
+          "high": 57.61533333333333,
+          "low": 57.047333333333334,
+          "width_pct": 0.9907322348453979,
+          "quality": {
+            "normalized_close_drift": 0.1777177500017039,
+            "mean_candle_overlap": 0.4370580234147344,
+            "upper_boundary_touches": 7,
+            "lower_boundary_touches": 4,
+            "base_candles": 59,
+            "quality_pass": true,
+            "pivot_cluster_tolerance": 0.13090000000000293
+          }
+        },
+        "poc": 57.29756944444444,
+        "sweep_time": null,
+        "reentry_time": null,
+        "above_poc_time": null,
+        "retest_time": null,
+        "confirmation_time": null,
+        "rejection_reasons": [
+          "NO_SWEEP_RECLAIM"
         ]
       }
     ],
@@ -16970,37 +18951,6 @@
       }
     ],
     "kSHIB": [
-      {
-        "time": "1797899700000.0",
-        "event": "RANGE_REJECTED",
-        "stage": "RANGE_FILTER",
-        "status": "NO_SETUP",
-        "candle": {
-          "open": 0.003122,
-          "high": 0.003122,
-          "low": 0.003116,
-          "close": 0.003116
-        },
-        "range": {
-          "high": 0.003132,
-          "low": 0.003065,
-          "width_pct": 2.162336614490876,
-          "quality": {
-            "normalized_close_drift": 0.7934054218702433,
-            "mean_candle_overlap": 0.07096163164618217,
-            "upper_boundary_touches": 2,
-            "lower_boundary_touches": 1,
-            "base_candles": 48,
-            "quality_pass": false,
-            "pivot_cluster_tolerance": 1.5557291666666665e-06
-          }
-        },
-        "rejection_reasons": [
-          "LOWER_BOUNDARY_NOT_DEFENDED_TWICE",
-          "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH",
-          "RANGE_CANDLE_OVERLAP_TOO_LOW"
-        ]
-      },
       {
         "time": "1797900000000.0",
         "event": "RANGE_REJECTED",
@@ -22928,45 +24878,38 @@
           "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH",
           "RANGE_CANDLE_OVERLAP_TOO_LOW"
         ]
+      },
+      {
+        "time": "1797958500000.0",
+        "event": "RANGE_REJECTED",
+        "stage": "RANGE_FILTER",
+        "status": "NO_SETUP",
+        "candle": {
+          "open": 0.0031,
+          "high": 0.0031,
+          "low": 0.003098,
+          "close": 0.003098
+        },
+        "range": {
+          "high": 0.0031190000000000002,
+          "low": 0.0030995,
+          "width_pct": 0.6271608908900995,
+          "quality": {
+            "normalized_close_drift": 0.3542664985287847,
+            "mean_candle_overlap": 0.23379250222470138,
+            "upper_boundary_touches": 6,
+            "lower_boundary_touches": 4,
+            "base_candles": 60,
+            "quality_pass": false,
+            "pivot_cluster_tolerance": 3.4000000000000826e-06
+          }
+        },
+        "rejection_reasons": [
+          "RANGE_CANDLE_OVERLAP_TOO_LOW"
+        ]
       }
     ],
     "HYPE": [
-      {
-        "time": "1797874800000.0",
-        "event": "CANDLE_EVALUATED",
-        "stage": "NO_MANIPULATION",
-        "previous_stage": "NO_MANIPULATION",
-        "status": "WAIT",
-        "candle": {
-          "open": 65.656,
-          "high": 65.667,
-          "low": 65.219,
-          "close": 65.347
-        },
-        "range": {
-          "high": 66.99,
-          "low": 65.702,
-          "width_pct": 1.941337834986279,
-          "quality": {
-            "normalized_close_drift": 0.0931323509530963,
-            "mean_candle_overlap": 0.3868988292101153,
-            "upper_boundary_touches": 5,
-            "lower_boundary_touches": 5,
-            "base_candles": 39,
-            "quality_pass": true,
-            "pivot_cluster_tolerance": 0.22525000000000048
-          }
-        },
-        "poc": 66.1045,
-        "sweep_time": null,
-        "reentry_time": null,
-        "above_poc_time": null,
-        "retest_time": null,
-        "confirmation_time": null,
-        "rejection_reasons": [
-          "NO_SWEEP_RECLAIM"
-        ]
-      },
       {
         "time": "1797875100000.0",
         "event": "RANGE_REJECTED",
@@ -28665,41 +30608,38 @@
         "rejection_reasons": [
           "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
         ]
-      }
-    ],
-    "ZEC": [
+      },
       {
-        "time": "1797901800000.0",
+        "time": "1797958500000.0",
         "event": "RANGE_REJECTED",
         "stage": "RANGE_FILTER",
         "status": "NO_SETUP",
         "candle": {
-          "open": 606.62,
-          "high": 606.62,
-          "low": 604.72,
-          "close": 605.2
+          "open": 64.74,
+          "high": 64.799,
+          "low": 64.587,
+          "close": 64.722
         },
         "range": {
-          "high": 613.88,
-          "low": 615.93,
-          "width_pct": 0.0,
+          "high": 65.5574,
+          "low": 65.06899999999999,
+          "width_pct": 0.7477814591843805,
           "quality": {
-            "normalized_close_drift": 1.0,
-            "mean_candle_overlap": 0.0,
-            "upper_boundary_touches": 4,
-            "lower_boundary_touches": 3,
-            "base_candles": 36,
+            "normalized_close_drift": 2.087992567244407,
+            "mean_candle_overlap": 0.451894219914906,
+            "upper_boundary_touches": 5,
+            "lower_boundary_touches": 6,
+            "base_candles": 58,
             "quality_pass": false,
-            "pivot_cluster_tolerance": 1.4790000000000076
+            "pivot_cluster_tolerance": 0.18275000000000288
           }
         },
         "rejection_reasons": [
-          "INVALID_STRUCTURAL_BOUNDS",
-          "STRUCTURAL_RANGE_WIDTH_OUTSIDE_0_15_TO_5_PERCENT",
-          "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH",
-          "RANGE_CANDLE_OVERLAP_TOO_LOW"
+          "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
         ]
-      },
+      }
+    ],
+    "ZEC": [
       {
         "time": "1797902100000.0",
         "event": "RANGE_REJECTED",
@@ -34514,8 +36454,37 @@
         "rejection_reasons": [
           "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
         ]
+      },
+      {
+        "time": "1797958500000.0",
+        "event": "RANGE_REJECTED",
+        "stage": "RANGE_FILTER",
+        "status": "NO_SETUP",
+        "candle": {
+          "open": 604.14,
+          "high": 604.76,
+          "low": 603.15,
+          "close": 603.87
+        },
+        "range": {
+          "high": 609.6133333333333,
+          "low": 605.895,
+          "width_pct": 0.6118153584577146,
+          "quality": {
+            "normalized_close_drift": 2.997195993857027,
+            "mean_candle_overlap": 0.41061827726116423,
+            "upper_boundary_touches": 5,
+            "lower_boundary_touches": 5,
+            "base_candles": 60,
+            "quality_pass": false,
+            "pivot_cluster_tolerance": 2.125
+          }
+        },
+        "rejection_reasons": [
+          "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+        ]
       }
     ]
   },
-  "updated_at": "2026-12-22 18:59:13"
+  "updated_at": "2026-12-22 19:00:29"
 }
