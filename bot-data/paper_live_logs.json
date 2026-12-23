@@ -2,7 +2,7 @@
   "ok": true,
   "read_only": true,
   "order_submission_enabled": false,
-  "generated_at": "2026-12-23 03:46:05",
+  "generated_at": "2026-12-23 03:47:26",
   "engines": {
     "legacy_paper": {
       "mode": "PAPER",
@@ -101019,7 +101019,7 @@
           "pnl_pct": 0.9797
         }
       ],
-      "updated_at": "2026-12-23 03:45:47",
+      "updated_at": "2026-12-23 03:46:56",
       "fee_rate": 0.00045,
       "fee_source": "HYPERLIQUID_USER_FEES_TAKER",
       "fee_updated_at": "2026-12-23 02:53:09",
@@ -104158,22 +104158,23 @@
           "range_low": 0.003214333333333333,
           "range_pct": 2.2354388843314315,
           "status": "NO_SETUP",
-          "last_candle": "1797989700000.0",
+          "last_candle": "1797990000000.0",
           "rejection_reasons": [
+            "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH",
             "RANGE_CANDLE_OVERLAP_TOO_LOW"
           ],
           "adaptive_range": {
-            "candles": 53,
+            "candles": 60,
             "min": 12,
             "max": 60,
             "reference": 36,
-            "short_volatility_pct": 0.1873828856964375,
-            "baseline_volatility_pct": 0.27594774633507674,
-            "volatility_ratio": 0.6790520603451603
+            "short_volatility_pct": 0.15654351909830294,
+            "baseline_volatility_pct": 0.260927487441463,
+            "volatility_ratio": 0.599950279801097
           },
           "range_detection": {
             "method": "5-candle swing pivots + at least 2 distinct upper/lower rejection events",
-            "cluster_tolerance": 7.64999999999991e-06,
+            "cluster_tolerance": 8.500000000000022e-06,
             "upper_pivot_cluster": [
               0.003287
             ],
@@ -104197,48 +104198,30 @@
             "width_pct": 2.2354388843314315,
             "upper_rejections": 3,
             "lower_rejections": 3,
-            "inside_close_ratio": 0.9245283018867925,
-            "normalized_drift": 0.00963591252668586,
+            "inside_close_ratio": 0.8166666666666667,
+            "normalized_drift": 0.5911565648969735,
             "alternating_swings": 2,
             "lower_zone_visits": 2,
             "upper_zone_visits": 1,
-            "lookback_candles": 53,
+            "lookback_candles": 60,
             "rejection_reasons": [
+              "CLOSES_NOT_CONFINED_TO_RANGE",
+              "BOUNDARIES_NOT_HORIZONTAL",
               "INSUFFICIENT_ALTERNATING_SWINGS"
             ],
             "method": "shadow_true_range_v1"
           },
-          "range_candidate": {
-            "status": "OBSERVE_ONLY",
-            "high": 0.003287,
-            "low": 0.003214333333333333,
-            "poc": 0.0032703472222222222,
-            "width_pct": 2.2354388843314315,
-            "quality": {
-              "valid": true,
-              "rejection_reasons": [],
-              "thresholds": {
-                "min_width_pct": 0.15,
-                "max_width_pct": 5.0,
-                "min_inside_close_ratio": 0.85,
-                "min_rejections_each_boundary": 1,
-                "max_normalized_drift": 0.85,
-                "min_alternating_swings": 1
-              }
-            },
-            "note": "Zone candidate à surveiller; aucune validation d'entrée."
-          },
-          "long_trigger_stage": "RANGE_CANDIDATE",
           "long_trigger_score_pct": 0,
-          "long_trigger_score_label": "Zone candidate · surveillance uniquement",
+          "long_trigger_score_label": "Indice de progression non calibré",
+          "long_trigger_stage": "NO_VALID_RANGE",
           "range_quality": {
-            "normalized_close_drift": 0.00963591252668586,
-            "mean_candle_overlap": 0.26701309418312796,
+            "normalized_close_drift": 0.5911565648969735,
+            "mean_candle_overlap": 0.2642479913268691,
             "upper_boundary_touches": 3,
             "lower_boundary_touches": 3,
-            "base_candles": 53,
+            "base_candles": 60,
             "quality_pass": false,
-            "pivot_cluster_tolerance": 7.64999999999991e-06
+            "pivot_cluster_tolerance": 8.500000000000022e-06
           },
           "range_filter_audit": {
             "thresholds": {
@@ -104249,18 +104232,20 @@
               "max_range_width_pct": 5.0
             },
             "measurements": {
-              "normalized_close_drift": 0.00963591252668586,
-              "mean_candle_overlap": 0.26701309418312796,
+              "normalized_close_drift": 0.5911565648969735,
+              "mean_candle_overlap": 0.2642479913268691,
               "upper_boundary_rejections": 3,
               "lower_boundary_rejections": 3,
               "range_width_pct": 2.2354388843314315
             },
             "failed_checks": [
+              "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH",
               "RANGE_CANDLE_OVERLAP_TOO_LOW"
             ],
             "note": "Audit only: thresholds unchanged; use replay/outcomes before changing entry filters."
           },
           "range_quality_reasons": [
+            "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH",
             "RANGE_CANDLE_OVERLAP_TOO_LOW"
           ]
         },
@@ -106440,13 +106425,11 @@
           ]
         }
       },
-      "updated_at": "2026-12-23 03:45:33"
+      "updated_at": "2026-12-23 03:46:52"
     }
   },
   "runtime": {
     "recent_logs": [
-      "[CANDLE CLOSE] 2026-12-22 21:30:46 HYPE Close=64.71400 Current=64.62100 EMA20=64.77285 EMA50=64.93480 RSI=47.14 ATR=0.39550 VWAP=65.94747 OBV=-568760.67 OBV_MA5=-604954.76",
-      "[SIGNAL] HYPE HOLD trend=False trend_score=2/8 trend_missing=ema20_above_ema50,close_above_ema20,ema20_rising,ema50_rising rsi=False vwap=False obv=True breakout=False green=True mode=None mode_a=False mode_b=False mode_c=False mode_d=False mode_e=False d1=False d2=False pattern_score=3.0 score=3.6197",
       "[CANDLE CLOSE] 2026-12-22 21:30:46 ZEC Close=600.32000 Current=599.44000 EMA20=601.71083 EMA50=606.36480 RSI=36.21 ATR=5.56571 VWAP=630.66650 OBV=-140499.76 OBV_MA5=-141356.13",
       "[SIGNAL] ZEC HOLD trend=False trend_score=2/8 trend_missing=ema20_above_ema50,close_above_ema20,ema20_rising,ema50_rising rsi=False vwap=False obv=True breakout=False green=True mode=None mode_a=False mode_b=False mode_c=False mode_d=False mode_e=False d1=False d2=False pattern_score=3.0 score=3.5121",
       "[CANDLE CLOSE] 2026-12-22 21:35:44 kSHIB Close=0.00312 Current=0.00312 EMA20=0.00311 EMA50=0.00311 RSI=47.47 ATR=0.00001 VWAP=0.00316 OBV=-113491136.00 OBV_MA5=-113821070.80",
@@ -106694,20 +106677,22 @@
       "[CANDLE CLOSE] 2026-12-23 03:45:33 HYPE Close=66.84700 Current=66.88400 EMA20=67.54021 EMA50=66.76460 RSI=28.85 ATR=0.68807 VWAP=66.59204 OBV=10010.65 OBV_MA5=133732.80",
       "[SIGNAL] HYPE HOLD trend=False trend_score=3/8 trend_missing=close_above_ema20,ema20_rising,higher_close,higher_low,obv_above_ma5 rsi=False vwap=True obv=False breakout=False green=False mode=None mode_a=False mode_b=False mode_c=False mode_d=False mode_e=False d1=False d2=False pattern_score=0 score=0.7883",
       "[CANDLE CLOSE] 2026-12-23 03:45:33 ZEC Close=746.33000 Current=747.58000 EMA20=752.05211 EMA50=704.58836 RSI=20.24 ATR=19.33143 VWAP=709.30276 OBV=656226.63 OBV_MA5=669579.27",
-      "[SIGNAL] ZEC HOLD trend=False trend_score=3/8 trend_missing=close_above_ema20,ema20_rising,higher_close,higher_low,obv_above_ma5 rsi=False vwap=True obv=False breakout=False green=False mode=None mode_a=False mode_b=False mode_c=False mode_d=False mode_e=False d1=False d2=False pattern_score=0 score=1.272"
+      "[SIGNAL] ZEC HOLD trend=False trend_score=3/8 trend_missing=close_above_ema20,ema20_rising,higher_close,higher_low,obv_above_ma5 rsi=False vwap=True obv=False breakout=False green=False mode=None mode_a=False mode_b=False mode_c=False mode_d=False mode_e=False d1=False d2=False pattern_score=0 score=1.272",
+      "[CANDLE CLOSE] 2026-12-23 03:46:53 kSHIB Close=0.00319 Current=0.00319 EMA20=0.00322 EMA50=0.00318 RSI=20.74 ATR=0.00002 VWAP=0.00315 OBV=-84543336.00 OBV_MA5=-81889613.60",
+      "[SIGNAL] kSHIB HOLD trend=False trend_score=3/8 trend_missing=close_above_ema20,ema20_rising,higher_close,higher_low,obv_above_ma5 rsi=False vwap=True obv=False breakout=False green=False mode=None mode_a=False mode_b=False mode_c=False mode_d=False mode_e=False d1=False d2=False pattern_score=0 score=0.8789"
     ],
     "github_sync": {
       "enabled": true,
       "restored": true,
       "last_restore": "2026-12-21 17:35:17",
-      "last_backup": "2026-12-23 03:41:37",
+      "last_backup": "2026-12-23 03:46:11",
       "last_status": "BACKUP_OK",
       "last_error": "",
-      "uploaded_files": 7,
+      "uploaded_files": 8,
       "downloaded_files": 7,
       "dirty": true,
       "worker_running": true,
-      "last_live_logs_export": "2026-12-23 03:44:39"
+      "last_live_logs_export": "2026-12-23 03:46:11"
     }
   }
 }
