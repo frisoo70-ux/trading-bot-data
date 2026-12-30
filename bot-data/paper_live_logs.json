@@ -2,7 +2,7 @@
   "ok": true,
   "read_only": true,
   "order_submission_enabled": false,
-  "generated_at": "2026-12-30 02:31:22",
+  "generated_at": "2026-12-30 02:33:34",
   "engines": {
     "legacy_paper": {
       "mode": "PAPER",
@@ -104192,7 +104192,7 @@
           "pnl_pct": 0.4221
         }
       ],
-      "updated_at": "2026-12-30 02:31:06",
+      "updated_at": "2026-12-30 02:33:26",
       "fee_rate": 0.00045,
       "fee_source": "HYPERLIQUID_USER_FEES_TAKER",
       "fee_updated_at": "2026-12-30 02:24:09",
@@ -104903,14 +104903,13 @@
         "kSHIB": {
           "symbol": "kSHIB",
           "range_high": 0.003059,
-          "range_low": 0.003053,
-          "range_pct": 0.19633507853402907,
+          "range_low": 0.003054,
+          "range_pct": 0.1635858007525022,
           "status": "NO_SETUP",
-          "last_candle": "1798590000000.0",
+          "last_candle": "1798590300000.0",
           "rejection_reasons": [
             "UPPER_BOUNDARY_NOT_DEFENDED_TWICE",
             "LOWER_BOUNDARY_NOT_DEFENDED_TWICE",
-            "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH",
             "RANGE_CANDLE_OVERLAP_TOO_LOW"
           ],
           "adaptive_range": {
@@ -104924,15 +104923,17 @@
           },
           "range_detection": {
             "method": "5-candle swing pivots + at least 2 distinct upper/lower rejection events",
-            "cluster_tolerance": 1.528388888888889e-06,
+            "cluster_tolerance": 1.528e-06,
             "upper_pivot_cluster": [
               0.003059
             ],
             "lower_pivot_cluster": [
-              0.003053
+              0.003053,
+              0.003054,
+              0.003055
             ],
             "upper_pivot_count": 1,
-            "lower_pivot_count": 1,
+            "lower_pivot_count": 3,
             "upper_defended_touches": 1,
             "lower_defended_touches": 1,
             "min_distinct_rejections_per_boundary": 2,
@@ -104942,35 +104943,54 @@
           "shadow_true_range": {
             "valid": false,
             "high": 0.003059,
-            "low": 0.003053,
-            "width_pct": 0.19633507853402907,
+            "low": 0.003054,
+            "width_pct": 0.1635858007525022,
             "upper_rejections": 1,
             "lower_rejections": 1,
             "inside_close_ratio": 0.8888888888888888,
-            "normalized_drift": 0.8654970760233875,
-            "alternating_swings": 2,
-            "lower_zone_visits": 1,
-            "upper_zone_visits": 2,
+            "normalized_drift": 0.20350877192980113,
+            "alternating_swings": 5,
+            "lower_zone_visits": 3,
+            "upper_zone_visits": 3,
             "lookback_candles": 18,
             "rejection_reasons": [
               "UPPER_BOUNDARY_NOT_REJECTED_TWICE",
               "LOWER_BOUNDARY_NOT_REJECTED_TWICE",
-              "BOUNDARIES_NOT_HORIZONTAL",
-              "INSUFFICIENT_ALTERNATING_SWINGS"
+              "BOUNDARIES_NOT_HORIZONTAL"
             ],
             "method": "shadow_true_range_v1"
           },
+          "range_candidate": {
+            "status": "OBSERVE_ONLY",
+            "high": 0.003059,
+            "low": 0.003054,
+            "poc": 0.0030580625,
+            "width_pct": 0.1635858007525022,
+            "quality": {
+              "valid": true,
+              "rejection_reasons": [],
+              "thresholds": {
+                "min_width_pct": 0.15,
+                "max_width_pct": 5.0,
+                "min_inside_close_ratio": 0.85,
+                "min_rejections_each_boundary": 1,
+                "max_normalized_drift": 0.85,
+                "min_alternating_swings": 1
+              }
+            },
+            "note": "Zone candidate à surveiller; aucune validation d'entrée."
+          },
+          "long_trigger_stage": "RANGE_CANDIDATE",
           "long_trigger_score_pct": 0,
-          "long_trigger_score_label": "Indice de progression non calibré",
-          "long_trigger_stage": "NO_VALID_RANGE",
+          "long_trigger_score_label": "Zone candidate · surveillance uniquement",
           "range_quality": {
-            "normalized_close_drift": 0.8654970760233875,
+            "normalized_close_drift": 0.20350877192980113,
             "mean_candle_overlap": 0.01470588235294277,
             "upper_boundary_touches": 1,
             "lower_boundary_touches": 1,
             "base_candles": 18,
             "quality_pass": false,
-            "pivot_cluster_tolerance": 1.528388888888889e-06
+            "pivot_cluster_tolerance": 1.528e-06
           },
           "range_filter_audit": {
             "thresholds": {
@@ -104981,16 +105001,15 @@
               "max_range_width_pct": 5.0
             },
             "measurements": {
-              "normalized_close_drift": 0.8654970760233875,
+              "normalized_close_drift": 0.20350877192980113,
               "mean_candle_overlap": 0.01470588235294277,
               "upper_boundary_rejections": 1,
               "lower_boundary_rejections": 1,
-              "range_width_pct": 0.19633507853402907
+              "range_width_pct": 0.1635858007525022
             },
             "failed_checks": [
               "UPPER_BOUNDARY_NOT_DEFENDED_TWICE",
               "LOWER_BOUNDARY_NOT_DEFENDED_TWICE",
-              "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH",
               "RANGE_CANDLE_OVERLAP_TOO_LOW"
             ],
             "note": "Audit only: thresholds unchanged; use replay/outcomes before changing entry filters."
@@ -104998,7 +105017,6 @@
           "range_quality_reasons": [
             "UPPER_BOUNDARY_NOT_DEFENDED_TWICE",
             "LOWER_BOUNDARY_NOT_DEFENDED_TWICE",
-            "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH",
             "RANGE_CANDLE_OVERLAP_TOO_LOW"
           ]
         },
@@ -106896,13 +106914,11 @@
           ]
         }
       },
-      "updated_at": "2026-12-30 02:30:49"
+      "updated_at": "2026-12-30 02:33:21"
     }
   },
   "runtime": {
     "recent_logs": [
-      "[CANDLE CLOSE] 2026-12-29 20:01:01 ZEC Close=862.38000 Current=859.91000 EMA20=847.82737 EMA50=833.52325 RSI=66.74 ATR=15.88143 VWAP=814.84303 OBV=126365.75 OBV_MA5=115143.81",
-      "[SIGNAL] ZEC HOLD trend=True trend_score=7/8 trend_missing=higher_low rsi=True vwap=True obv=True breakout=False green=True mode=None mode_a=False mode_b=False mode_c=False mode_d=False mode_e=False d1=False d2=False pattern_score=0 score=3.0545",
       "[CANDLE CLOSE] 2026-12-29 20:15:52 SOL Close=58.99500 Current=58.99800 EMA20=59.43368 EMA50=59.56314 RSI=32.21 ATR=0.32271 VWAP=59.61083 OBV=-408640.09 OBV_MA5=-313329.62",
       "[SIGNAL] SOL HOLD trend=False trend_score=0/8 trend_missing=ema20_above_ema50,close_above_ema20,ema20_rising,ema50_rising,higher_close,higher_low,obv_above_ma5 rsi=False vwap=False obv=False breakout=False green=False mode=None mode_a=False mode_b=False mode_c=False mode_d=False mode_e=False d1=False d2=False pattern_score=0 score=0.0",
       "[CANDLE CLOSE] 2026-12-29 20:15:52 XRP Close=0.74574 Current=0.74551 EMA20=0.75033 EMA50=0.75509 RSI=30.58 ATR=0.00328 VWAP=0.77402 OBV=-17437454.00 OBV_MA5=-16390852.60",
@@ -107150,20 +107166,22 @@
       "[CANDLE CLOSE] 2026-12-30 02:30:49 HYPE Close=64.80000 Current=64.85300 EMA20=64.88818 EMA50=65.73479 RSI=56.77 ATR=0.39371 VWAP=66.60636 OBV=-1221019.34 OBV_MA5=-1212663.36",
       "[SIGNAL] HYPE HOLD trend=False trend_score=0/8 trend_missing=ema20_above_ema50,close_above_ema20,ema20_rising,ema50_rising,higher_close,higher_low,obv_above_ma5 rsi=True vwap=False obv=False breakout=False green=False mode=None mode_a=False mode_b=False mode_c=False mode_d=False mode_e=False d1=False d2=False pattern_score=0 score=0.4766",
       "[CANDLE CLOSE] 2026-12-30 02:30:49 ZEC Close=863.79000 Current=865.62000 EMA20=861.80238 EMA50=850.77532 RSI=57.36 ATR=8.39643 VWAP=821.90989 OBV=65928.75 OBV_MA5=65840.68",
-      "[SIGNAL] ZEC HOLD trend=True trend_score=7/8 trend_missing=higher_close,higher_low rsi=True vwap=True obv=True breakout=False green=False mode=None mode_a=False mode_b=False mode_c=False mode_d=False mode_e=False d1=False d2=False pattern_score=1.0 score=3.7984"
+      "[SIGNAL] ZEC HOLD trend=True trend_score=7/8 trend_missing=higher_close,higher_low rsi=True vwap=True obv=True breakout=False green=False mode=None mode_a=False mode_b=False mode_c=False mode_d=False mode_e=False d1=False d2=False pattern_score=1.0 score=3.7984",
+      "[CANDLE CLOSE] 2026-12-30 02:33:22 kSHIB Close=0.00307 Current=0.00307 EMA20=0.00305 EMA50=0.00306 RSI=72.88 ATR=0.00001 VWAP=0.00308 OBV=-163109551.00 OBV_MA5=-167868734.40",
+      "[SIGNAL] kSHIB HOLD trend=True trend_score=6/8 trend_missing=ema20_above_ema50 rsi=False vwap=False obv=True breakout=False green=True mode=None mode_a=False mode_b=False mode_c=False mode_d=False mode_e=False d1=False d2=False pattern_score=0 score=1.5567"
     ],
     "github_sync": {
       "enabled": true,
       "restored": true,
       "last_restore": "2026-12-29 18:18:10",
-      "last_backup": "2026-12-30 02:26:50",
+      "last_backup": "2026-12-30 02:31:28",
       "last_status": "BACKUP_OK",
       "last_error": "",
-      "uploaded_files": 7,
+      "uploaded_files": 8,
       "downloaded_files": 7,
       "dirty": true,
       "worker_running": true,
-      "last_live_logs_export": "2026-12-30 02:29:55"
+      "last_live_logs_export": "2026-12-30 02:31:28"
     }
   }
 }
