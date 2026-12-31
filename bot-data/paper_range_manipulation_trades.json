@@ -669,18 +669,19 @@
       "range_low": 0.003018,
       "range_pct": 0.42982311125805894,
       "status": "NO_SETUP",
-      "last_candle": "1798677600000.0",
+      "last_candle": "1798677900000.0",
       "rejection_reasons": [
-        "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+        "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH",
+        "RANGE_CANDLE_OVERLAP_TOO_LOW"
       ],
       "adaptive_range": {
-        "candles": 20,
+        "candles": 19,
         "min": 12,
         "max": 60,
         "reference": 36,
         "short_volatility_pct": 0.5213424568263263,
-        "baseline_volatility_pct": 0.2956651640582243,
-        "volatility_ratio": 1.7632867182271774
+        "baseline_volatility_pct": 0.28029475020273037,
+        "volatility_ratio": 1.8599793840207566
       },
       "range_detection": {
         "method": "5-candle swing pivots + at least 2 distinct upper/lower rejection events",
@@ -694,7 +695,7 @@
         "upper_pivot_count": 1,
         "lower_pivot_count": 1,
         "upper_defended_touches": 3,
-        "lower_defended_touches": 3,
+        "lower_defended_touches": 2,
         "min_distinct_rejections_per_boundary": 2,
         "rejection_event_min_separation_candles": 4,
         "lookback_mode": "extended_adaptive_up_to_60"
@@ -705,47 +706,28 @@
         "low": 0.003018,
         "width_pct": 0.42982311125805894,
         "upper_rejections": 3,
-        "lower_rejections": 3,
-        "inside_close_ratio": 0.85,
-        "normalized_drift": 0.470329670329674,
-        "alternating_swings": 4,
+        "lower_rejections": 2,
+        "inside_close_ratio": 0.7894736842105263,
+        "normalized_drift": 0.8380566801619456,
+        "alternating_swings": 3,
         "lower_zone_visits": 2,
-        "upper_zone_visits": 3,
-        "lookback_candles": 20,
+        "upper_zone_visits": 2,
+        "lookback_candles": 19,
         "rejection_reasons": [
+          "CLOSES_NOT_CONFINED_TO_RANGE",
           "BOUNDARIES_NOT_HORIZONTAL"
         ],
         "method": "shadow_true_range_v1"
       },
-      "range_candidate": {
-        "status": "OBSERVE_ONLY",
-        "high": 0.003031,
-        "low": 0.003018,
-        "poc": 0.0030285625,
-        "width_pct": 0.42982311125805894,
-        "quality": {
-          "valid": true,
-          "rejection_reasons": [],
-          "thresholds": {
-            "min_width_pct": 0.15,
-            "max_width_pct": 5.0,
-            "min_inside_close_ratio": 0.85,
-            "min_rejections_each_boundary": 1,
-            "max_normalized_drift": 0.85,
-            "min_alternating_swings": 1
-          }
-        },
-        "note": "Zone candidate à surveiller; aucune validation d'entrée."
-      },
-      "long_trigger_stage": "RANGE_CANDIDATE",
       "long_trigger_score_pct": 0,
-      "long_trigger_score_label": "Zone candidate · surveillance uniquement",
+      "long_trigger_score_label": "Indice de progression non calibré",
+      "long_trigger_stage": "NO_VALID_RANGE",
       "range_quality": {
-        "normalized_close_drift": 0.470329670329674,
-        "mean_candle_overlap": 0.37066719829879746,
+        "normalized_close_drift": 0.8380566801619456,
+        "mean_candle_overlap": 0.349593153759842,
         "upper_boundary_touches": 3,
-        "lower_boundary_touches": 3,
-        "base_candles": 20,
+        "lower_boundary_touches": 2,
+        "base_candles": 19,
         "quality_pass": false,
         "pivot_cluster_tolerance": 5.950000000000052e-06
       },
@@ -758,37 +740,22 @@
           "max_range_width_pct": 5.0
         },
         "measurements": {
-          "normalized_close_drift": 0.470329670329674,
-          "mean_candle_overlap": 0.37066719829879746,
+          "normalized_close_drift": 0.8380566801619456,
+          "mean_candle_overlap": 0.349593153759842,
           "upper_boundary_rejections": 3,
-          "lower_boundary_rejections": 3,
+          "lower_boundary_rejections": 2,
           "range_width_pct": 0.42982311125805894
         },
         "failed_checks": [
-          "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
+          "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH",
+          "RANGE_CANDLE_OVERLAP_TOO_LOW"
         ],
         "note": "Audit only: thresholds unchanged; use replay/outcomes before changing entry filters."
       },
       "range_quality_reasons": [
-        "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH"
-      ],
-      "shadow_breakout_candidate": {
-        "entry_reference": 0.003069,
-        "range_high": 0.003031,
-        "range_low": 0.003018,
-        "breakout_buffer": 3.069e-06,
-        "body_ratio": 1.0,
-        "prior_three_high": 0.003068,
-        "stop_reference": 0.0030279309999999998,
-        "risk_pct": 1.3381883349625399,
-        "time": "1798677600000.0",
-        "event": "SHADOW_RANGE_BREAKOUT_CANDIDATE",
-        "stage": "BREAKOUT_SHADOW",
-        "status": "OBSERVE_ONLY",
-        "symbol": "kSHIB",
-        "note": "Strict bullish close above defended range; no position opened",
-        "observe_only_reason": "Breakout alone is not the configured sweep/reclaim + POC cross + retest + bullish confirmation sequence."
-      }
+        "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH",
+        "RANGE_CANDLE_OVERLAP_TOO_LOW"
+      ]
     },
     "HYPE": {
       "symbol": "HYPE",
@@ -987,7 +954,7 @@
   "last_evaluated_candle_by_symbol": {
     "SOL": "1798677900000.0",
     "XRP": "1798677900000.0",
-    "kSHIB": "1798677600000.0",
+    "kSHIB": "1798677900000.0",
     "HYPE": "1798677900000.0",
     "ZEC": "1798677900000.0"
   },
@@ -13132,36 +13099,6 @@
     ],
     "kSHIB": [
       {
-        "time": "1798620900000.0",
-        "event": "RANGE_REJECTED",
-        "stage": "RANGE_FILTER",
-        "status": "NO_SETUP",
-        "candle": {
-          "open": 0.003085,
-          "high": 0.003088,
-          "low": 0.003085,
-          "close": 0.003088
-        },
-        "range": {
-          "high": 0.003092,
-          "low": 0.003067,
-          "width_pct": 0.8118201006657018,
-          "quality": {
-            "normalized_close_drift": 0.5505647840531528,
-            "mean_candle_overlap": 0.15429175612102436,
-            "upper_boundary_touches": 4,
-            "lower_boundary_touches": 2,
-            "base_candles": 42,
-            "quality_pass": false,
-            "pivot_cluster_tolerance": 3.4000000000000826e-06
-          }
-        },
-        "rejection_reasons": [
-          "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH",
-          "RANGE_CANDLE_OVERLAP_TOO_LOW"
-        ]
-      },
-      {
         "time": "1798621200000.0",
         "event": "RANGE_REJECTED",
         "stage": "RANGE_FILTER",
@@ -19057,6 +18994,36 @@
         "symbol": "kSHIB",
         "note": "Strict bullish close above defended range; no position opened",
         "observe_only_reason": "Breakout alone is not the configured sweep/reclaim + POC cross + retest + bullish confirmation sequence."
+      },
+      {
+        "time": "1798677900000.0",
+        "event": "RANGE_REJECTED",
+        "stage": "RANGE_FILTER",
+        "status": "NO_SETUP",
+        "candle": {
+          "open": 0.003068,
+          "high": 0.003071,
+          "low": 0.003065,
+          "close": 0.003065
+        },
+        "range": {
+          "high": 0.003031,
+          "low": 0.003018,
+          "width_pct": 0.42982311125805894,
+          "quality": {
+            "normalized_close_drift": 0.8380566801619456,
+            "mean_candle_overlap": 0.349593153759842,
+            "upper_boundary_touches": 3,
+            "lower_boundary_touches": 2,
+            "base_candles": 19,
+            "quality_pass": false,
+            "pivot_cluster_tolerance": 5.950000000000052e-06
+          }
+        },
+        "rejection_reasons": [
+          "RANGE_DIRECTIONAL_DRIFT_TOO_HIGH",
+          "RANGE_CANDLE_OVERLAP_TOO_LOW"
+        ]
       }
     ],
     "HYPE": [
@@ -30629,5 +30596,5 @@
       }
     ]
   },
-  "updated_at": "2026-12-31 02:50:22"
+  "updated_at": "2026-12-31 02:51:37"
 }
